@@ -45,7 +45,7 @@ function buildArticleCanonicalUrl(art: Article): string {
 }
 
 function resolveSiteImageUrl(url?: string): string {
-  const fallback = `${SITE_URL}/assets/news/art-141-spacex-starmind-orbital-ai.jpg`;
+  const fallback = `${SITE_URL}/assets/news/art-148-zelenskyy-trump-putin-patriot.jpg`;
   const raw = url || fallback;
   if (/^https?:\/\//i.test(raw)) return raw;
   return `${SITE_URL}${raw.startsWith('/') ? raw : `/${raw}`}`;
@@ -601,7 +601,7 @@ ${catItemsHtml}
           description: optimizeMetaDescription(pol.desc),
           canonicalUrl,
           ogType: 'website',
-          imageUrl: `${SITE_URL}/assets/news/art-141-spacex-starmind-orbital-ai.jpg`,
+          imageUrl: `${SITE_URL}/assets/news/art-148-zelenskyy-trump-putin-patriot.jpg`,
           extraSchemasJsonLd: `<script type="application/ld+json" id="breadcrumbs-schema">${escapeJsonScript(polBreadcrumbJsonLd)}</script>`,
           bodyShell,
         });
