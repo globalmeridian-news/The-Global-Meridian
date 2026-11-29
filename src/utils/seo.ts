@@ -19,7 +19,7 @@ export function generateNewsArticleJsonLd(article: Article, customSiteUrl?: stri
   const siteUrl = customSiteUrl || getSiteUrl();
   const permalink = `${siteUrl}/article/${encodeURIComponent(article.id)}`;
 
-  const rawImg = article.featuredImage?.url || '/assets/news/art-148-zelenskyy-trump-putin-patriot.jpg';
+  const rawImg = article.featuredImage?.url || '/assets/news/art-154-iran-rial-gulf-tensions.jpg';
   const baseImg = resolveAbsoluteImageUrl(rawImg, siteUrl);
   const isUnsplash = baseImg.includes('images.unsplash.com');
 
