@@ -1,5 +1,6 @@
 import { Article } from '../types/news';
 import { AUTHORS } from './authors';
+import { BATCH_DEC04_TRENDING } from './batches/batch_dec04';
 import { BATCH_NOV29_TRENDING } from './batches/batch_nov29';
 import { BATCH_NOV28_TRENDING } from './batches/batch_nov28';
 import { BATCH_NOV27_TRENDING } from './batches/batch_nov27';
@@ -22,6 +23,7 @@ import { BATCH_5B_ARTICLES } from './batches/batch5b_oct';
 export { AUTHORS };
 
 export const INITIAL_ARTICLES: Article[] = [
+  ...BATCH_DEC04_TRENDING,
   ...BATCH_NOV29_TRENDING,
   ...BATCH_NOV28_TRENDING,
   ...BATCH_NOV27_TRENDING,

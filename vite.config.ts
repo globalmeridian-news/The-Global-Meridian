@@ -45,7 +45,7 @@ function buildArticleCanonicalUrl(art: Article): string {
 }
 
 function resolveSiteImageUrl(url?: string): string {
-  const fallback = `${SITE_URL}/assets/news/art-154-iran-rial-gulf-tensions.jpg`;
+  const fallback = `${SITE_URL}/assets/news/art-160-ai-encryption-pqc-warning.jpg`;
   const raw = url || fallback;
   if (/^https?:\/\//i.test(raw)) return raw;
   return `${SITE_URL}${raw.startsWith('/') ? raw : `/${raw}`}`;
@@ -59,6 +59,14 @@ function buildCategoryCanonicalUrl(category: string): string {
   return `${SITE_URL}/category/${encodeURIComponent(buildCategorySlug(category))}`;
 }
 
+function clampHeadline(text: string, maxLen = 110): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 60 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
 function replaceMetaAndCanonical(
   html: string,
   opts: {
@@ -67,7 +75,12 @@ function replaceMetaAndCanonical(
     canonicalUrl: string;
     ogType: 'website' | 'article';
     imageUrl: string;
+    imageAlt?: string;
     keywords?: string;
+    publishedTime?: string;
+    modifiedTime?: string;
+    section?: string;
+    preloadHeroImage?: string;
     extraSchemasJsonLd?: string;
     bodyShell: string;
   },
@@ -76,6 +89,7 @@ function replaceMetaAndCanonical(
   const safeDesc = escapeHtml(opts.description);
   const safeUrl = escapeHtml(opts.canonicalUrl);
   const safeImg = escapeHtml(opts.imageUrl);
+  const safeImgAlt = escapeHtml(opts.imageAlt || opts.title);
 
   let out = html
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
@@ -108,6 +122,10 @@ function replaceMetaAndCanonical(
       `<meta property="og:image" content="${safeImg}" />`,
     )
     .replace(
+      /<meta property="og:image:alt" content="[^"]*"\s*\/>/,
+      `<meta property="og:image:alt" content="${safeImgAlt}" />`,
+    )
+    .replace(
       /<meta property="og:url" content="[^"]*"\s*\/>/,
       `<meta property="og:url" content="${safeUrl}" />`,
     )
@@ -122,7 +140,29 @@ function replaceMetaAndCanonical(
     .replace(
       /<meta name="twitter:image" content="[^"]*"\s*\/>/,
       `<meta name="twitter:image" content="${safeImg}" />`,
+    )
+    .replace(
+      /<meta name="twitter:image:alt" content="[^"]*"\s*\/>/,
+      `<meta name="twitter:image:alt" content="${safeImgAlt}" />`,
     );
+
+  if (opts.preloadHeroImage) {
+    out = out.replace(
+      /<!-- PRERENDERED_LCP_PRELOAD -->|<link rel="preload" as="image"[^>]*>/,
+      `<link rel="preload" as="image" href="${escapeHtml(opts.preloadHeroImage)}" fetchpriority="high" />`,
+    );
+  }
+
+  if (opts.ogType === 'article' && opts.publishedTime) {
+    const articleMeta = [
+      `<meta property="article:published_time" content="${escapeHtml(opts.publishedTime)}" />`,
+      `<meta property="article:modified_time" content="${escapeHtml(opts.modifiedTime || opts.publishedTime)}" />`,
+      opts.section ? `<meta property="article:section" content="${escapeHtml(opts.section)}" />` : '',
+    ]
+      .filter(Boolean)
+      .join('\n    ');
+    out = out.replace('<!-- PRERENDERED_ARTICLE_META -->', articleMeta);
+  }
 
   if (opts.keywords) {
     out = out.replace(
@@ -182,7 +222,7 @@ function buildFooterHtml(): string {
 }
 
 function seoPrerenderPlugin(): Plugin {
-  const outDir = path.resolve(import.meta.dirname || __dirname, 'dist');
+  const outDir = path.resolve(import.meta.dirname, 'dist');
 
   return {
     name: 'global-meridian-seo-prerender',
@@ -201,9 +241,9 @@ function seoPrerenderPlugin(): Plugin {
           url: buildArticleCanonicalUrl(art),
           item: {
             '@type': 'NewsArticle',
-            headline: art.title,
-            alternativeHeadline: art.title_bn || art.title,
-            description: art.summary,
+            headline: clampHeadline(art.seoTitle || art.title, 110),
+            alternativeHeadline: art.title !== (art.seoTitle || art.title) ? art.title : (art.title_bn || art.title),
+            description: art.seoDescription || art.summary,
             url: buildArticleCanonicalUrl(art),
             datePublished: art.publishedAt,
             dateModified: art.updatedAt || art.publishedAt,
@@ -227,6 +267,7 @@ function seoPrerenderPlugin(): Plugin {
       const topDispatches = published.slice(0, 12);
       const archiveDispatches = published.slice(12);
       const leadArticle = topDispatches[0];
+      const leadImgUrl = leadArticle?.featuredImage?.url || '/assets/news/art-160-ai-encryption-pqc-warning.jpg';
 
       const articleMarkup = topDispatches
         .map((art, idx) => {
@@ -236,13 +277,11 @@ function seoPrerenderPlugin(): Plugin {
             isLead && imgUrl
               ? `<img class="ssr-hero-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(art.featuredImage?.caption || art.title)}" fetchpriority="high" />`
               : '';
-          const titleBn = art.title_bn ? `<h3 lang="bn">${escapeHtml(art.title_bn)}</h3>` : '';
           const articleUrl = buildArticleCanonicalUrl(art);
           return `        <article class="ssr-card${isLead ? ' ssr-hero' : ''}">
           ${heroImgHtml}
           <p class="ssr-meta">${escapeHtml(art.category)} · ${escapeHtml(art.location)} · <time datetime="${escapeHtml(art.publishedAt)}">${escapeHtml(art.publishedAt.split('T')[0])}</time></p>
           <h2><a href="${articleUrl}">${escapeHtml(art.title)}</a></h2>
-          ${titleBn}
           <p>${escapeHtml(art.summary)}</p>
         </article>`;
         })
@@ -261,18 +300,18 @@ function seoPrerenderPlugin(): Plugin {
 
       const prerenderedShell = `<!-- PRERENDERED_NEWS_SHELL -->
       <div class="meridian-ssr">
-        <div class="ssr-topbar"><span><span class="ssr-topbar-dot"></span>GLOBAL EDITION</span><span>${escapeHtml(leadArticle?.publishedAt.split('T')[0] || '2026-11-26')}</span></div>
+        <div class="ssr-topbar"><span><span class="ssr-topbar-dot"></span>US, EUROPE &amp; GLOBAL EDITION</span><span>${escapeHtml(leadArticle?.publishedAt.split('T')[0] || '2026-12-03')}</span></div>
         <header class="ssr-header">
           <h1 class="ssr-brand">The Global Meridian</h1>
-          <p class="ssr-tagline">Verified international journalism covering Europe, the Middle East, the Americas, Russia, China, India, Japan, South Korea, and Africa.</p>
+          <p class="ssr-tagline">Independent US, UK, European Union &amp; global journalism covering Washington, Brussels, London, Wall Street, defense, AI technology, and climate policy.</p>
           <nav class="ssr-nav" aria-label="News Categories">
             ${buildNavHtml()}
           </nav>
         </header>
         <div class="ssr-ticker">BREAKING NEWS · ${escapeHtml(leadArticle?.title || 'Live International Wire')}</div>
         <main class="ssr-main">
-          <section aria-label="Latest International Dispatches">
-            <h2 class="ssr-section-title">Latest Verified International Dispatches &amp; Analysis</h2>
+          <section aria-label="Latest US, Europe and Global Dispatches">
+            <h2 class="ssr-section-title">Latest US, Europe &amp; World Breaking Dispatches</h2>
             <div class="ssr-grid">
 ${articleMarkup}
             </div>
@@ -284,6 +323,10 @@ ${articleMarkup}
       <!-- /PRERENDERED_NEWS_SHELL -->`;
 
       let output = html.replace('<!-- PRERENDERED_ITEMLIST_SCHEMA -->', schemaTag);
+      output = output.replace(
+        '<!-- PRERENDERED_LCP_PRELOAD -->',
+        `<link rel="preload" as="image" href="${escapeHtml(leadImgUrl)}" fetchpriority="high" />`,
+      );
       output = output.replace(
         /<!-- PRERENDERED_NEWS_SHELL -->[\s\S]*?<!-- \/PRERENDERED_NEWS_SHELL -->/,
         prerenderedShell,
@@ -307,16 +350,23 @@ ${articleMarkup}
           '@context': 'https://schema.org',
           '@type': 'NewsArticle',
           mainEntityOfPage: {'@type': 'WebPage', '@id': canonicalUrl},
-          headline: art.title,
-          alternativeHeadline: art.title_bn || art.title,
-          description: art.summary,
-          image: [imgUrl],
+          headline: clampHeadline(art.seoTitle || art.title, 110),
+          alternativeHeadline: art.title !== (art.seoTitle || art.title) ? art.title : (art.title_bn || art.title),
+          description: art.seoDescription || art.summary,
+          image: [
+            {
+              '@type': 'ImageObject',
+              url: imgUrl,
+              width: 1400,
+              height: 788,
+            },
+          ],
           datePublished: art.publishedAt,
           dateModified: art.updatedAt || art.publishedAt,
           articleSection: art.category,
           keywords: art.tags.join(', '),
           dateline: art.location,
-          inLanguage: art.originalLanguage === 'bn' ? 'bn-BD' : 'en-US',
+          inLanguage: 'en-US',
           author: {
             '@type': 'Person',
             name: art.author.name,
@@ -333,6 +383,9 @@ ${articleMarkup}
               width: 600,
               height: 60,
             },
+            publishingPrinciples: `${SITE_URL}/policy/editorial-policy`,
+            correctionsPolicy: `${SITE_URL}/policy/corrections-policy`,
+            verificationFactCheckingPolicy: `${SITE_URL}/policy/fact-checking`,
           },
           isAccessibleForFree: 'True',
         };
@@ -378,11 +431,21 @@ ${articleMarkup}
         const paragraphsHtml = art.blocks
           .filter((b) => b.type === 'paragraph' || b.type === 'subheading' || b.type === 'quote')
           .map((b) => {
-            const en = b.text ? `<p>${escapeHtml(b.text)}</p>` : '';
-            const bn = b.text_bn ? `<p lang="bn">${escapeHtml(b.text_bn)}</p>` : '';
-            return `${en}\n          ${bn}`;
+            if (!b.text) return '';
+            if (b.type === 'subheading') return `<h2>${escapeHtml(b.text)}</h2>`;
+            if (b.type === 'quote') return `<blockquote>${escapeHtml(b.text)}</blockquote>`;
+            return `<p>${escapeHtml(b.text)}</p>`;
           })
+          .filter(Boolean)
           .join('\n          ');
+
+        const bengaliEditionHtml =
+          art.title_bn || art.summary_bn
+            ? `<section class="ssr-archive" lang="bn" aria-label="বাংলা সারসংক্ষেপ">
+            ${art.title_bn ? `<h3>${escapeHtml(art.title_bn)}</h3>` : ''}
+            ${art.summary_bn ? `<p>${escapeHtml(art.summary_bn)}</p>` : ''}
+          </section>`
+            : '';
 
         const relatedHtml = published
           .filter((r) => r.id !== art.id && r.category === art.category)
@@ -396,7 +459,7 @@ ${articleMarkup}
         const captionText = art.featuredImage?.caption || art.title;
         const bodyShell = `<!-- PRERENDERED_NEWS_SHELL -->
       <div class="meridian-ssr">
-        <div class="ssr-topbar"><span><span class="ssr-topbar-dot"></span>GLOBAL EDITION</span><span>${escapeHtml(art.category)}</span></div>
+        <div class="ssr-topbar"><span><span class="ssr-topbar-dot"></span>US, EUROPE &amp; GLOBAL EDITION</span><span>${escapeHtml(art.category)}</span></div>
         <header class="ssr-header">
           <p class="ssr-brand"><a href="${SITE_URL}/">The Global Meridian</a></p>
           <nav class="ssr-nav" aria-label="News Categories">
@@ -404,19 +467,18 @@ ${articleMarkup}
           </nav>
         </header>
         <main class="ssr-main">
-          <article class="ssr-card ssr-article-body">
+          <article class="ssr-card ssr-article-body" lang="en">
             <p class="ssr-meta"><a href="${categoryUrl}">${escapeHtml(art.category)}</a> · ${escapeHtml(art.location)} · <time datetime="${escapeHtml(art.publishedAt)}">${escapeHtml(art.publishedAt.split('T')[0])}</time></p>
             <h1>${escapeHtml(art.title)}</h1>
-            ${art.title_bn ? `<h3 lang="bn">${escapeHtml(art.title_bn)}</h3>` : ''}
             <p>By <a href="${SITE_URL}/author/${encodeURIComponent(art.author.id)}">${escapeHtml(art.author.name)}</a> (${escapeHtml(art.author.title)}) · Source: ${escapeHtml(art.source)}</p>
             <figure>
-              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(captionText)}" width="1200" height="675" />
+              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(captionText)}" width="1400" height="788" fetchpriority="high" />
               <figcaption>${escapeHtml(captionText)}</figcaption>
             </figure>
             <p class="article-lead-summary"><strong>${escapeHtml(art.summary)}</strong></p>
-            ${art.summary_bn ? `<p lang="bn">${escapeHtml(art.summary_bn)}</p>` : ''}
             ${paragraphsHtml}
             <p>Topics: ${escapeHtml(art.tags.join(', '))}</p>
+            ${bengaliEditionHtml}
           </article>
           ${relatedHtml ? `<aside class="ssr-archive"><h2 class="ssr-section-title">Related ${escapeHtml(art.category)} Reports</h2><ul>\n            ${relatedHtml}\n          </ul></aside>` : ''}
         </main>
@@ -430,7 +492,12 @@ ${articleMarkup}
           canonicalUrl,
           ogType: 'article',
           imageUrl: imgUrl,
+          imageAlt: captionText,
           keywords: art.tags.join(', '),
+          publishedTime: art.publishedAt,
+          modifiedTime: art.updatedAt || art.publishedAt,
+          section: art.category,
+          preloadHeroImage: art.featuredImage?.url || imgUrl,
           extraSchemasJsonLd: schemasHtml,
           bodyShell,
         });
@@ -469,7 +536,6 @@ ${articleMarkup}
             (art) => `        <article class="ssr-card">
           <p class="ssr-meta">${escapeHtml(art.location)} · <time datetime="${escapeHtml(art.publishedAt)}">${escapeHtml(art.publishedAt.split('T')[0])}</time></p>
           <h2><a href="${buildArticleCanonicalUrl(art)}">${escapeHtml(art.title)}</a></h2>
-          ${art.title_bn ? `<h3 lang="bn">${escapeHtml(art.title_bn)}</h3>` : ''}
           <p>${escapeHtml(art.summary)}</p>
         </article>`,
           )
@@ -477,7 +543,7 @@ ${articleMarkup}
 
         const bodyShell = `<!-- PRERENDERED_NEWS_SHELL -->
       <div class="meridian-ssr">
-        <div class="ssr-topbar"><span><span class="ssr-topbar-dot"></span>GLOBAL EDITION</span><span>${escapeHtml(cat)}</span></div>
+        <div class="ssr-topbar"><span><span class="ssr-topbar-dot"></span>US, EUROPE &amp; GLOBAL EDITION</span><span>${escapeHtml(cat)}</span></div>
         <header class="ssr-header">
           <p class="ssr-brand"><a href="${SITE_URL}/">The Global Meridian</a></p>
           <nav class="ssr-nav" aria-label="News Categories">
@@ -486,8 +552,8 @@ ${articleMarkup}
         </header>
         <main class="ssr-main">
           <section>
-            <h1 class="ssr-section-title">${escapeHtml(cat)} World News &amp; Analysis – The Global Meridian</h1>
-            <p>Latest verified ${escapeHtml(cat.toLowerCase())} dispatches across Europe, Middle East, Americas, Russia, China, India, Japan, South Korea, and Africa.</p>
+            <h1 class="ssr-section-title">${escapeHtml(cat)} News – US, Europe &amp; Global | The Global Meridian</h1>
+            <p>Latest verified ${escapeHtml(cat.toLowerCase())} breaking dispatches and analysis across the United States, United Kingdom, European Union, and worldwide.</p>
             <div class="ssr-grid">
 ${catItemsHtml}
             </div>
@@ -507,9 +573,9 @@ ${catItemsHtml}
         };
 
         const catHtml = replaceMetaAndCanonical(baseHtml, {
-          title: `${cat} World News & Analysis – The Global Meridian`,
+          title: `${cat} News – US, Europe & Global | The Global Meridian`,
           description: optimizeMetaDescription(
-            `Latest verified ${cat} news, analysis, and breaking dispatches from The Global Meridian across Europe, Asia, the Americas, Middle East, and Africa.`,
+            `Latest verified ${cat} breaking news, policy briefings, and analysis from The Global Meridian across the United States, United Kingdom, European Union, and worldwide.`,
           ),
           canonicalUrl,
           ogType: 'website',
@@ -601,7 +667,7 @@ ${catItemsHtml}
           description: optimizeMetaDescription(pol.desc),
           canonicalUrl,
           ogType: 'website',
-          imageUrl: `${SITE_URL}/assets/news/art-154-iran-rial-gulf-tensions.jpg`,
+          imageUrl: `${SITE_URL}/assets/news/art-160-ai-encryption-pqc-warning.jpg`,
           extraSchemasJsonLd: `<script type="application/ld+json" id="breadcrumbs-schema">${escapeJsonScript(polBreadcrumbJsonLd)}</script>`,
           bodyShell,
         });
@@ -694,10 +760,13 @@ export default defineConfig(() => {
     plugins: [react(), tailwindcss(), seoPrerenderPlugin()],
     resolve: {
       alias: {
-        '@': path.resolve(import.meta.dirname || __dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

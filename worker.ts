@@ -9,15 +9,54 @@ interface Env {
 const SEO_ROBOTS_HEADER =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-function withSeoHeaders(response: Response, noindex = false, canonicalUrl?: string): Response {
+function withSeoHeaders(response: Response, noindex = false, canonicalUrl?: string, pathname = '/'): Response {
   const contentType = response.headers.get('content-type') || '';
+  const headers = new Headers(response.headers);
+
+  if (
+    pathname.startsWith('/assets/') ||
+    pathname === '/logo.png' ||
+    pathname.startsWith('/favicon') ||
+    pathname === '/apple-touch-icon.png'
+  ) {
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    headers.set('X-Content-Type-Options', 'nosniff');
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+
+  if (
+    pathname === '/sitemap.xml' ||
+    pathname === '/news-sitemap.xml' ||
+    pathname === '/rss.xml' ||
+    pathname === '/robots.txt' ||
+    pathname === '/llms.txt'
+  ) {
+    headers.set('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600');
+    headers.set('X-Content-Type-Options', 'nosniff');
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+
   if (!contentType.includes('text/html')) {
     return response;
   }
 
-  const headers = new Headers(response.headers);
   headers.set('X-Robots-Tag', noindex ? 'noindex, nofollow' : SEO_ROBOTS_HEADER);
+  headers.set('Content-Language', 'en-US, en');
   headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set(
+    'Cache-Control',
+    noindex
+      ? 'no-store'
+      : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+  );
   if (!noindex && canonicalUrl) {
     headers.set('Link', `<${canonicalUrl}>; rel="canonical"`);
   }
@@ -51,7 +90,7 @@ export default {
         const targetPath = `/article/${encodeURIComponent(articleParam)}`;
         const target = new URL(targetPath, url.origin);
         const res = await env.ASSETS.fetch(new Request(target.toString(), request));
-        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`);
+        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`, targetPath);
       }
 
       const catParam = url.searchParams.get('cat');
@@ -60,7 +99,7 @@ export default {
         const targetPath = `/category/${encodeURIComponent(slug)}`;
         const target = new URL(targetPath, url.origin);
         const res = await env.ASSETS.fetch(new Request(target.toString(), request));
-        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`);
+        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`, targetPath);
       }
 
       const policyParam = url.searchParams.get('policy');
@@ -68,7 +107,7 @@ export default {
         const targetPath = `/policy/${encodeURIComponent(policyParam)}`;
         const target = new URL(targetPath, url.origin);
         const res = await env.ASSETS.fetch(new Request(target.toString(), request));
-        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`);
+        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`, targetPath);
       }
 
       const authorParam = url.searchParams.get('author');
@@ -76,7 +115,7 @@ export default {
         const targetPath = `/author/${encodeURIComponent(authorParam)}`;
         const target = new URL(targetPath, url.origin);
         const res = await env.ASSETS.fetch(new Request(target.toString(), request));
-        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`);
+        if (res.ok) return withSeoHeaders(res, false, `${CANONICAL_ORIGIN}${targetPath}`, targetPath);
       }
     }
 
@@ -93,6 +132,6 @@ export default {
         : undefined;
 
     const assetResponse = await env.ASSETS.fetch(request);
-    return withSeoHeaders(assetResponse, isInternalView, canonicalUrl);
+    return withSeoHeaders(assetResponse, isInternalView, canonicalUrl, cleanPath);
   },
 };

@@ -1,72 +1,70 @@
-# The Global Meridian (দ্য গ্লোবাল মেরিডিয়ান)
+# The Global Meridian (US, Europe & World News Wire)
 
-> Independent multilingual international news journal covering Europe, the Middle East, the Americas, Russia, China, India, Africa, Japan, and South Korea across world diplomacy, global politics, macroeconomics, technology, defense, climate policy, and science.
+> Independent international journalism covering the United States, United Kingdom, European Union, NATO, Wall Street, Washington policy, AI technology, climate diplomacy, and global affairs.
 
-## Primary Site & Feeds
+## Primary Site & Machine Feeds
 - Homepage: https://the-global-meridian.incognito120120.workers.dev/
-- Sitemap: https://the-global-meridian.incognito120120.workers.dev/sitemap.xml
+- XML & Image Sitemap: https://the-global-meridian.incognito120120.workers.dev/sitemap.xml
 - Google News Sitemap: https://the-global-meridian.incognito120120.workers.dev/news-sitemap.xml
-- RSS Feed: https://the-global-meridian.incognito120120.workers.dev/rss.xml
+- MRSS Feed (Flipboard / SmartNews / MSN): https://the-global-meridian.incognito120120.workers.dev/rss.xml
 
-## Editorial Standards & Policies
+## Editorial Standards & Trust Pages
+- About & Masthead: https://the-global-meridian.incognito120120.workers.dev/policy/about-us
 - Editorial Policy: https://the-global-meridian.incognito120120.workers.dev/policy/editorial-policy
+- Fact-Checking Protocol: https://the-global-meridian.incognito120120.workers.dev/policy/fact-checking
 - Corrections Policy: https://the-global-meridian.incognito120120.workers.dev/policy/corrections-policy
-- About Us: https://the-global-meridian.incognito120120.workers.dev/policy/about-us
 - Privacy Policy: https://the-global-meridian.incognito120120.workers.dev/policy/privacy-policy
+- Contact Press Bureau: https://the-global-meridian.incognito120120.workers.dev/policy/contact
 
-## Coverage Desks & Target Regions
-- [World](https://the-global-meridian.incognito120120.workers.dev/category/world): Europe, Middle East, Americas, Russia, China, India, Africa, Japan, South Korea
-- [Politics](https://the-global-meridian.incognito120120.workers.dev/category/politics): Multilateral summits, EU/Russia diplomacy, Indo-Pacific, Korean Peninsula, Japan & Americas governance
-- [Business](https://the-global-meridian.incognito120120.workers.dev/category/business): US Fed, ECB, Bank of Japan & yen policy, China-Brazil trade, India-Middle East corridors
-- [Technology](https://the-global-meridian.incognito120120.workers.dev/category/technology): SK Hynix & Korean semiconductors, agentic AI security, 6G spectrum, robotics
-- [Science](https://the-global-meridian.incognito120120.workers.dev/category/science): Deep space, climate research, mRNA breakthroughs, energy systems
-- [Defense](https://the-global-meridian.incognito120120.workers.dev/category/defense): Hormuz & Red Sea maritime corridors, European security, orbital verification
-- [Environment](https://the-global-meridian.incognito120120.workers.dev/category/environment): COP31, African adaptation finance, clean transition
-- [Opinion](https://the-global-meridian.incognito120120.workers.dev/category/opinion): Geoeconomic and policy analysis
+## US & Europe Coverage Desks
+- [World](https://the-global-meridian.incognito120120.workers.dev/category/world): US, UK, EU, Middle East, Indo-Pacific & humanitarian crises
+- [Politics](https://the-global-meridian.incognito120120.workers.dev/category/politics): White House, European Council, NATO summits & elections
+- [Business](https://the-global-meridian.incognito120120.workers.dev/category/business): Wall Street, Federal Reserve, ECB, retail & global trade
+- [Technology](https://the-global-meridian.incognito120120.workers.dev/category/technology): Silicon Valley AI compute, semiconductors & cybersecurity
+- [Science](https://the-global-meridian.incognito120120.workers.dev/category/science): NASA, SpaceX, European Space Agency & frontier research
+- [Defense](https://the-global-meridian.incognito120120.workers.dev/category/defense): NATO deterrence, UK Ministry of Defence & security strategy
+- [Environment](https://the-global-meridian.incognito120120.workers.dev/category/environment): COP31, North Sea offshore wind & IPCC climate modeling
+- [Sports](https://the-global-meridian.incognito120120.workers.dev/category/sports): Premier League, Formula 1, NBA Cup & Test cricket
 
-## Latest Verified Reports (November 2026)
-- [Trump, Xi and Putin Open Unprecedented Trilateral Talks at Shenzhen’s Kylin Villa](https://the-global-meridian.incognito120120.workers.dev/article/art-82)
-- [Anthropic Prices Record $81.3 Billion Nasdaq IPO at $83 a Share, Surpassing SpaceX](https://the-global-meridian.incognito120120.workers.dev/article/art-83)
-- [Ukrainian Drone Campaign Cuts Russian Oil Refinery Processing by 45% Since Late October](https://the-global-meridian.incognito120120.workers.dev/article/art-84)
-- [Israeli Troops Cross Central Gaza ‘Yellow Line’ in New Ground Operation, Displacing Families](https://the-global-meridian.incognito120120.workers.dev/article/art-85)
-- [Netanyahu Presses Washington to Back Airstrikes on Iran as White House Weighs Intelligence](https://the-global-meridian.incognito120120.workers.dev/article/art-86)
-- [Nvidia Q3 Revenue Doubles to $115.8 Billion as Board Rules Out Rehiring Former CEO Huang](https://the-global-meridian.incognito120120.workers.dev/article/art-87)
-- [IEA Warns Global Data Centers Will Drive 70% Surge in Carbon Emissions by 2030 Amid AI Boom](https://the-global-meridian.incognito120120.workers.dev/article/art-88)
-- [UN Report Finds One in Four Women Globally Lack Power to Refuse Marital Sex, With Stark African Gaps](https://the-global-meridian.incognito120120.workers.dev/article/art-89)
-- [Manchester United Dismisses Michael Carrick After 4-4 Villa Draw as Pochettino Leads Successor Odds](https://the-global-meridian.incognito120120.workers.dev/article/art-90)
-- [Netflix and Fox Brace for $2 Billion Bidding Clash Over US Broadcast Rights to 2030 FIFA World Cup](https://the-global-meridian.incognito120120.workers.dev/article/art-91)
-- [Xi Breaks Diplomatic Protocol to Greet Trump on Shenzhen Tarmac Ahead of Historic APEC Talks](https://the-global-meridian.incognito120120.workers.dev/article/art-73)
-- [US-Backed Board of Peace Warns UN Security Council That Gaza Ceasefire Faces Imminent Collapse](https://the-global-meridian.incognito120120.workers.dev/article/art-74)
-- [Anthropic Prepares Historic Nasdaq IPO Pricing Near $1.5 Trillion Valuation as AI Markets Face Litmus Test](https://the-global-meridian.incognito120120.workers.dev/article/art-75)
-- [NATO Allies Commit £240M Winter Air-Defense Surge at 37th Ukraine Contact Group Meeting](https://the-global-meridian.incognito120120.workers.dev/article/art-76)
-- [Nvidia Beats Quarterly Revenue Forecast as Global Tech Markets Weigh Post-Huang Transition](https://the-global-meridian.incognito120120.workers.dev/article/art-77)
-- [COP31 Enters Final Stretch in Antalya With Fresh $200M Pledge Amid Climate Finance Deadlock](https://the-global-meridian.incognito120120.workers.dev/article/art-78)
-- [Severe Winter Smog Engulfs Northern India’s Indo-Gangetic Plain, Triggering Emergency Health Alerts](https://the-global-meridian.incognito120120.workers.dev/article/art-79)
-- [Mirra Andreeva Sweeps to Maiden WTA Finals Crown at Indian Wells, Rising to World No. 2](https://the-global-meridian.incognito120120.workers.dev/article/art-80)
-- [EU and Australia Sign Landmark Horizon Europe Association Pact for Joint Scientific Research](https://the-global-meridian.incognito120120.workers.dev/article/art-81)
-- [Quad Leaders Unveil Indo-Pacific Maritime Security and Undersea Cable Pact in Manila](https://the-global-meridian.incognito120120.workers.dev/article/art-67)
-- [Overnight Missile and Drone Strike Collapses 227-Meter Span of Crimea’s Kerch Bridge](https://the-global-meridian.incognito120120.workers.dev/article/art-68)
-- [South Korea’s KOSPI and Japan’s Nikkei Slide on AI Export Curbs and Chip-Sector Volatility](https://the-global-meridian.incognito120120.workers.dev/article/art-69)
-- [EU Widens Russia Sanctions to Target Wildberries CEO Tatyana Kim and Nearly 50 Banks](https://the-global-meridian.incognito120120.workers.dev/article/art-70)
-- [Leonid Meteor Shower Peaks as Astronomers Warn Satellite Mega-Constellations Threaten Dark Skies](https://the-global-meridian.incognito120120.workers.dev/article/art-71)
-- [Global Gaming Industry Braces for ‘Grand Theft Auto VI’ Launch After Record Digital Pre-Loads](https://the-global-meridian.incognito120120.workers.dev/article/art-72)
-- [Ten Nations Sign ‘San Francisco Declaration’ to Protect AI and Semiconductor Supply Chains](https://the-global-meridian.incognito120120.workers.dev/article/art-61)
-- [Estonia Orders Full Closure of Russian Border Crossings After Foiling Alleged GRU Sabotage Plot](https://the-global-meridian.incognito120120.workers.dev/article/art-62)
-- [US Bolsters Middle East Naval Posture After Drone Interceptions Over Bahrain Bases](https://the-global-meridian.incognito120120.workers.dev/article/art-63)
-- [COP31 Talks in Antalya Enter Critical Final Week Over 35% Global Electrification Target](https://the-global-meridian.incognito120120.workers.dev/article/art-64)
-- [Finland’s ICEYE Unveils Gen5 11-Centimeter AI Radar Satellites for All-Weather Imaging](https://the-global-meridian.incognito120120.workers.dev/article/art-65)
-- [UEFA Nations League Tightens as Germany and the Netherlands Renew Rivalry Ahead of Finals](https://the-global-meridian.incognito120120.workers.dev/article/art-66)
-- [SK Hynix Accelerates Yongin Cluster Expansion With ‘Trinity Fab’ AI Memory Supplier Hub](https://the-global-meridian.incognito120120.workers.dev/article/art-57)
-- [Japan’s Economy Contracts 0.1% in Third Quarter as Inflation Restrains Household Spending](https://the-global-meridian.incognito120120.workers.dev/article/art-58)
-- [South Korean Foreign Minister Meets Wang Yi in Beijing Ahead of APEC Summit](https://the-global-meridian.incognito120120.workers.dev/article/art-59)
-- [Namdaemun Market’s Viral ‘Scarf Man’ Draws International Visitors to Historic Seoul Stall](https://the-global-meridian.incognito120120.workers.dev/article/art-60)
-- [Modi Anchors 23rd ASEAN–India Summit With Maritime Security and Supply-Chain Agenda](https://the-global-meridian.incognito120120.workers.dev/article/art-55)
-- [China Courts European and Canadian Trade Partners Ahead of Shenzhen APEC Hosting](https://the-global-meridian.incognito120120.workers.dev/article/art-56)
-- [US Aviation Recovers After Four-Hour FAA Nationwide Ground Stop Disrupts Thousands of Flights](https://the-global-meridian.incognito120120.workers.dev/article/art-49)
-- [India Edges New Zealand by 22 Runs at Mount Maunganui to Seal 3–1 ODI Series](https://the-global-meridian.incognito120120.workers.dev/article/art-50)
-- [Brazil–China Bilateral Trade Surges to $143.3 Billion as Brasília Diversifies Beyond US Tariffs](https://the-global-meridian.incognito120120.workers.dev/article/art-51)
-- [Cursor Supply-Chain Breach Exposes AI Developer Tooling Risks After Trojanized Extension](https://the-global-meridian.incognito120120.workers.dev/article/art-52)
-- [Britain Sanctions West Bank Settlement Builders and Gaza Aid Blockaders Amid Winter Storms](https://the-global-meridian.incognito120120.workers.dev/article/art-53)
-- [Strait of Hormuz Shipping Alerts Escalate Amid Tanker Security Incidents and Closure Warnings](https://the-global-meridian.incognito120120.workers.dev/article/art-54)
-- [NASA’s Voyager 1 Reaches Historic One Light-Day Milestone 25.9 Billion Kilometers From Earth](https://the-global-meridian.incognito120120.workers.dev/article/art-44)
-- [Mercedes Clinches Ninth Formula One World Constructors’ Championship After Strategic Victory](https://the-global-meridian.incognito120120.workers.dev/article/art-45)
+## Latest Verified Reports
+- [U.S. NSA and Eight Tech Giants Issue Urgent Post-Quantum Cryptography Warning Over AI Encryption Breakthroughs as Bitcoin Plunges 14%](https://the-global-meridian.incognito120120.workers.dev/article/art-160) (Technology · 2026-12-03)
+- [Nvidia CEO Jensen Huang Grilled by U.S. Senate Banking Committee Over China Chip Smuggling as EU Launches First Regulated GPU Compute Futures Market](https://the-global-meridian.incognito120120.workers.dev/article/art-161) (Business · 2026-12-03)
+- [Polish Military Chief Warns NATO Lacks Air Defense Capacity Against Russian Missiles, Sparking Eastern Flank Intercept Debate](https://the-global-meridian.incognito120120.workers.dev/article/art-162) (Defense · 2026-12-03)
+- [European Climate Wargames Across Four Capitals Warn of Institutional Breakdown Under Rapid Atlantic Ocean Circulation Collapse](https://the-global-meridian.incognito120120.workers.dev/article/art-163) (Environment · 2026-12-03)
+- [Thailand Confirms Cyberattack on Prime Minister’s Office and Consular Systems as National Cyber Agency Probes Document Leak](https://the-global-meridian.incognito120120.workers.dev/article/art-164) (World · 2026-12-03)
+- [Major League Baseball Locks Out Players After Collective Bargaining Agreement Expires Over Salary Cap Clash](https://the-global-meridian.incognito120120.workers.dev/article/art-165) (Sports · 2026-12-03)
+- [Iran’s Rial Plummets to Record 3 Million Per Dollar as Strait of Hormuz Clash and Saudi Missile Interceptions Escalate Gulf Crisis](https://the-global-meridian.incognito120120.workers.dev/article/art-154) (World · 2026-11-29)
+- [Netanyahu Holds Closed-Door Tel Aviv Unity-Government Talks With Rival Gadi Eisenkot Amid West Bank Flashpoint](https://the-global-meridian.incognito120120.workers.dev/article/art-155) (Politics · 2026-11-29)
+- [NASA and SpaceX Launch 11,000-Pound Cygnus XL Cargo Spacecraft to Resupply International Space Station](https://the-global-meridian.incognito120120.workers.dev/article/art-156) (Science · 2026-11-29)
+- [RWE and KKR Close UK’s Largest Clean-Energy Investment With 2.8 GW Norfolk Offshore Wind Deal as Nature Unveils AI Climate Framework](https://the-global-meridian.incognito120120.workers.dev/article/art-157) (Environment · 2026-11-29)
+- [Leaked AGI Investor Memo Forecasts $5 Trillion Compute Boom by 2030 as Tech Giants Command 25% of S&P 500](https://the-global-meridian.incognito120120.workers.dev/article/art-158) (Technology · 2026-11-29)
+- [Everton Hold Liverpool 1–1 in Merseyside Derby as Russell Takes Qatar Pole and Jurel’s 88 Keeps India Alive in Christchurch](https://the-global-meridian.incognito120120.workers.dev/article/art-159) (Sports · 2026-11-29)
+- [Zelenskyy Rebukes Trump Over Calling Putin “My Friend” and Demands Faster U.S. Patriot Interceptor Deliveries](https://the-global-meridian.incognito120120.workers.dev/article/art-148) (Politics · 2026-11-28)
+- [Pope Leo XIV Sounds Urgent Climate Alarm as EU and Developing Nations Clash Over Post-COP31 Finance](https://the-global-meridian.incognito120120.workers.dev/article/art-149) (Environment · 2026-11-28)
+- [UK Ministry of Defence Contacts Nearly 100,000 Former Personnel in Strategic Reserve Check Amid Heightened Security Alert](https://the-global-meridian.incognito120120.workers.dev/article/art-150) (Defense · 2026-11-28)
+- [Black Friday Online Sales Surge Toward $12.9 Billion Record as Global Holiday Retail Eyes $1 Trillion Milestone](https://the-global-meridian.incognito120120.workers.dev/article/art-151) (Business · 2026-11-28)
+- [UN Agencies Sound Catastrophic Famine Alarm Across Sudan, Gaza, Somalia, and Yemen as Global Aid Plunges Two-Thirds](https://the-global-meridian.incognito120120.workers.dev/article/art-152) (World · 2026-11-28)
+- [Formula 1 Qatar Grand Prix Ignites Under Lusail Lights as Champion Kimi Antonelli Leads Mercedes 1-2 Pace Amid Tyre Drama](https://the-global-meridian.incognito120120.workers.dev/article/art-153) (Sports · 2026-11-28)
+- [US FCC Approves SpaceX’s 1-Million-Satellite “Starmind” Orbital AI Data Center Plan, Sparking Fierce Astronomer Backlash](https://the-global-meridian.incognito120120.workers.dev/article/art-141) (Science · 2026-11-27)
+- [EU Leaders Deadlocked at Emergency Brussels Summit Over €1.58 Trillion Budget and €45B Ukraine Loan Package](https://the-global-meridian.incognito120120.workers.dev/article/art-142) (Politics · 2026-11-27)
+- [North Korea Temporarily Halts Missile and Artillery Shipments to Russia Amid Friction Over Seoul Talks, Ukraine GUR Says](https://the-global-meridian.incognito120120.workers.dev/article/art-143) (Defense · 2026-11-27)
+- [German Software Giant SAP Weighs 10,000 Job Cuts in Sweeping AI-Driven Restructuring Plan](https://the-global-meridian.incognito120120.workers.dev/article/art-144) (Business · 2026-11-27)
+- [Earth Breaches 2°C Warming Threshold for Six Straight Days as Daily Heat Anomalies Hit +2.24°C](https://the-global-meridian.incognito120120.workers.dev/article/art-145) (Environment · 2026-11-27)
+- [New Zealand vs India 2nd Test Opens at Christchurch’s Hagley Oval as Asia Cup Rising Stars Semifinals Heat Up in Doha](https://the-global-meridian.incognito120120.workers.dev/article/art-146) (Sports · 2026-11-27)
+- [LeBron James Posts First Sixers Triple-Double to Snap Heat Streak as Trail Blazers Spoil Wembanyama’s 44-Point Night](https://the-global-meridian.incognito120120.workers.dev/article/art-147) (Sports · 2026-11-27)
+- [Ukraine Sinks Russian Corvette Merkury in Libya’s Benghazi Port as Poland Plans Eastern Border No-Fly Zone](https://the-global-meridian.incognito120120.workers.dev/article/art-134) (Defense · 2026-11-26)
+- [Houthis Escalate Attacks Near Saudi Ras Tanura Terminal as EU Blacklists 15 Russian Arms Firms and Israeli Judges Urge Netanyahu Trial Closure](https://the-global-meridian.incognito120120.workers.dev/article/art-135) (World · 2026-11-26)
+- [Asian Chip & AI Stocks Tumble After Anthropic Filing Reveals Multi-Cloud Silicon Shift Beyond Nvidia to AWS, Google, and AMD](https://the-global-meridian.incognito120120.workers.dev/article/art-136) (Technology · 2026-11-26)
+- [Champions League Shocks: Lille Topple Bayern Munich 2–1 as Holders PSG Held 2–2 by Roma and Liverpool Rout Brugge 3–0](https://the-global-meridian.incognito120120.workers.dev/article/art-137) (Sports · 2026-11-26)
+- [Astronomers Spot “Phoebe,” a 13-Billion-Year-Old Primordial Black Hole Candidate Born Moments After the Big Bang](https://the-global-meridian.incognito120120.workers.dev/article/art-138) (Science · 2026-11-26)
+- [Japan’s JAXA Unveils Joint Lunar Rover Test Model With India to Hunt Water Ice at Moon’s South Pole](https://the-global-meridian.incognito120120.workers.dev/article/art-139) (Science · 2026-11-26)
+- [New England Flash-Flood Danger Surges as Warming Shifts Summer Rains From Gentle Showers to Extreme Cloudbursts](https://the-global-meridian.incognito120120.workers.dev/article/art-140) (Environment · 2026-11-26)
+- [Anthropic Tumbles Below $83 IPO Price as Nvidia Sheds Over 6% and Wall Street’s AI Relief Rally Fizzles](https://the-global-meridian.incognito120120.workers.dev/article/art-127) (Business · 2026-11-25)
+- [US Issues Urgent Middle East Security Alerts as Iraq Moves to Seize Kurdish Oil Exports and Borders](https://the-global-meridian.incognito120120.workers.dev/article/art-128) (World · 2026-11-25)
+- [US Federal Jury Convicts Huawei of Trade Secrets Conspiracy and Fraud While Acquitting on Racketeering](https://the-global-meridian.incognito120120.workers.dev/article/art-129) (Technology · 2026-11-25)
+- [Cartagena Supermarket Hostage Standoff Sees Phased Releases After Armed Suspects Fled Botched Armored-Van Heist](https://the-global-meridian.incognito120120.workers.dev/article/art-130) (World · 2026-11-25)
+- [French Court Orders Ex-President Sarkozy and 11 Others to Stand Trial in 2027 as Merz Floats Abu Dhabi Talks](https://the-global-meridian.incognito120120.workers.dev/article/art-131) (Politics · 2026-11-25)
+- [UEFA Champions League Matchday 5 Grips Europe: Real Madrid Face PSV and Man City Host Napoli Ahead of PSG–Roma](https://the-global-meridian.incognito120120.workers.dev/article/art-132) (Sports · 2026-11-25)
+- [NBA Cup Enters Crucial Thanksgiving Week Stretch as Celtics, Nuggets, and Knicks Headline High-Stakes Slate](https://the-global-meridian.incognito120120.workers.dev/article/art-133) (Sports · 2026-11-25)
+- [Nvidia Skyrockets 35% After Board Reinstates Jensen Huang as CEO With Trump’s Public Backing, Sparking Nasdaq Rally](https://the-global-meridian.incognito120120.workers.dev/article/art-120) (Technology · 2026-11-24)
+- [US Blacklists Singapore’s Megaspeed and Six Asian Firms Over Alleged Nvidia AI Chip Smuggling to China](https://the-global-meridian.incognito120120.workers.dev/article/art-121) (Business · 2026-11-24)

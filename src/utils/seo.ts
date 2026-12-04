@@ -15,17 +15,30 @@ export function resolveAbsoluteImageUrl(url: string, customSiteUrl?: string): st
   return `${base}${url.startsWith('/') ? url : `/${url}`}`;
 }
 
+export function clampHeadline(text: string, maxLen = 110): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 60 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
 export function generateNewsArticleJsonLd(article: Article, customSiteUrl?: string): object {
   const siteUrl = customSiteUrl || getSiteUrl();
   const permalink = `${siteUrl}/article/${encodeURIComponent(article.id)}`;
 
-  const rawImg = article.featuredImage?.url || '/assets/news/art-154-iran-rial-gulf-tensions.jpg';
+  const rawImg = article.featuredImage?.url || '/assets/news/art-160-ai-encryption-pqc-warning.jpg';
   const baseImg = resolveAbsoluteImageUrl(rawImg, siteUrl);
   const isUnsplash = baseImg.includes('images.unsplash.com');
 
   // Google Discover requires high-resolution images (min 1200px wide)
-  const imageUrls = [
-    baseImg,
+  const imageObjects: Array<string | { '@type': 'ImageObject'; url: string; width: number; height: number }> = [
+    {
+      '@type': 'ImageObject' as const,
+      url: baseImg,
+      width: 1400,
+      height: 788,
+    },
     ...(isUnsplash
       ? [
           baseImg.includes('?') ? `${baseImg}&ar=16:9&fit=crop` : `${baseImg}?ar=16:9&fit=crop`,
@@ -43,10 +56,10 @@ export function generateNewsArticleJsonLd(article: Article, customSiteUrl?: stri
       '@type': 'WebPage',
       '@id': permalink,
     },
-    headline: article.title,
-    alternativeHeadline: article.title_bn || article.title,
-    description: article.summary,
-    image: imageUrls,
+    headline: clampHeadline(article.seoTitle || article.title, 110),
+    alternativeHeadline: article.title !== (article.seoTitle || article.title) ? article.title : (article.title_bn || article.title),
+    description: article.seoDescription || article.summary,
+    image: imageObjects,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     author: {
@@ -65,20 +78,18 @@ export function generateNewsArticleJsonLd(article: Article, customSiteUrl?: stri
         width: 600,
         height: 60,
       },
+      masthead: `${siteUrl}/policy/about-us`,
       publishingPrinciples: `${siteUrl}/policy/editorial-policy`,
       correctionsPolicy: `${siteUrl}/policy/corrections-policy`,
-      areaServed: ['Europe', 'Middle East', 'Americas', 'Russia', 'China', 'India', 'Japan', 'South Korea', 'Africa'],
-      availableLanguage: ['English', 'Arabic', 'French', 'German', 'Spanish', 'Russian', 'Chinese', 'Hindi', 'Japanese', 'Korean', 'Bengali'],
-      sameAs: [
-        'https://twitter.com/GlobalMeridian',
-        'https://facebook.com/GlobalMeridian',
-        'https://news.google.com',
-      ],
+      verificationFactCheckingPolicy: `${siteUrl}/policy/fact-checking`,
+      ethicsPolicy: `${siteUrl}/policy/editorial-policy`,
+      areaServed: ['United States', 'United Kingdom', 'European Union', 'Canada', 'North America', 'Europe', 'Middle East', 'Asia-Pacific', 'Africa'],
+      availableLanguage: ['English', 'Bengali'],
     },
     isAccessibleForFree: 'True',
     articleSection: article.category,
     keywords: article.tags.join(', '),
-    inLanguage: article.originalLanguage === 'bn' ? 'bn-BD' : 'en-US',
+    inLanguage: 'en-US',
     dateline: article.location,
     wordCount: calculateArticleWordCount(article, article.originalLanguage),
     timeRequired: getArticleReadingStats(article, article.originalLanguage).isoDuration,
@@ -170,9 +181,9 @@ export function generateWebSiteJsonLd(customSiteUrl?: string): object {
       'দ্য গ্লোবাল মেরিডিয়ান',
       'Meridian News Wire',
     ],
-    description: 'Authoritative international journalism covering Europe, the Middle East, the Americas, Russia, China, India, Japan, South Korea, and Africa.',
+    description: 'Independent US, UK, European Union & global breaking news covering Washington, Brussels, London, Wall Street, defense, AI technology, and climate policy.',
     url: siteUrl,
-    inLanguage: ['en', 'ar', 'fr', 'de', 'es', 'ru', 'zh', 'hi', 'ja', 'ko', 'bn'],
+    inLanguage: ['en-US', 'en-GB', 'en', 'bn'],
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -211,6 +222,15 @@ const SITEMAP_POLICIES = [
   'cookie-policy',
 ];
 
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 export function generateSitemapXml(articles: Article[], customSiteUrl?: string): string {
   const siteUrl = customSiteUrl || getSiteUrl();
   const published = articles.filter((a) => a.status === 'published');
@@ -248,18 +268,30 @@ export function generateSitemapXml(articles: Article[], customSiteUrl?: string):
   ).join('\n');
 
   const urls = published
-    .map(
-      (a) => `  <url>
+    .map((a) => {
+      const imgUrl = resolveAbsoluteImageUrl(
+        a.featuredImage?.url || '/assets/news/art-160-ai-encryption-pqc-warning.jpg',
+        siteUrl,
+      );
+      const imgTitle = escapeXml(clampHeadline(a.seoTitle || a.title, 110));
+      const imgCaption = escapeXml(a.featuredImage?.caption || a.summary);
+      return `  <url>
     <loc>${siteUrl}/article/${encodeURIComponent(a.id)}</loc>
-    <lastmod>${(a.updatedAt || a.publishedAt).split('T')[0]}</lastmod>
+    <lastmod>${a.updatedAt || a.publishedAt}</lastmod>
     <changefreq>daily</changefreq>
     <priority>${a.isFeatured ? '1.0' : '0.8'}</priority>
-  </url>`
-    )
+    <image:image>
+      <image:loc>${escapeXml(imgUrl)}</image:loc>
+      <image:title>${imgTitle}</image:title>
+      <image:caption>${imgCaption}</image:caption>
+    </image:image>
+  </url>`;
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${siteUrl}/</loc>
     <lastmod>${latestDate}</lastmod>
@@ -292,10 +324,11 @@ export function generateGoogleNewsSitemapXml(articles: Article[], customSiteUrl?
     <news:news>
       <news:publication>
         <news:name>The Global Meridian</news:name>
-        <news:language>${a.originalLanguage === 'bn' ? 'bn' : 'en'}</news:language>
+        <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>${a.publishedAt.split('T')[0]}</news:publication_date>
-      <news:title><![CDATA[${a.title}]]></news:title>
+      <news:publication_date>${a.publishedAt}</news:publication_date>
+      <news:title><![CDATA[${clampHeadline(a.seoTitle || a.title, 110)}]]></news:title>
+      <news:keywords><![CDATA[${a.tags.join(', ')}]]></news:keywords>
     </news:news>
   </url>`
     )
@@ -312,26 +345,33 @@ export function generateRssFeedXml(articles: Article[], customSiteUrl?: string):
   const siteUrl = customSiteUrl || getSiteUrl();
   const published = articles.filter((a) => a.status === 'published');
   const items = published
-    .map(
-      (a) => `    <item>
+    .map((a) => {
+      const imgUrl = resolveAbsoluteImageUrl(
+        a.featuredImage?.url || '/assets/news/art-160-ai-encryption-pqc-warning.jpg',
+        siteUrl,
+      );
+      return `    <item>
       <title><![CDATA[${a.title}]]></title>
       <link>${siteUrl}/article/${encodeURIComponent(a.id)}</link>
       <guid isPermaLink="true">${siteUrl}/article/${encodeURIComponent(a.id)}</guid>
       <pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate>
       <category><![CDATA[${a.category}]]></category>
       <description><![CDATA[${a.summary}]]></description>
+      <dc:creator><![CDATA[${a.author.name}]]></dc:creator>
       <author>${a.author.email} (${a.author.name})</author>
-      <enclosure url="${resolveAbsoluteImageUrl(a.featuredImage.url, siteUrl)}" type="image/jpeg" length="${a.featuredImage.sizeBytes || 1200000}" />
-    </item>`
-    )
+      <enclosure url="${escapeXml(imgUrl)}" type="image/jpeg" length="${a.featuredImage.sizeBytes || 180000}" />
+      <media:content url="${escapeXml(imgUrl)}" medium="image" type="image/jpeg" width="1400" height="788" />
+      <media:title type="plain"><![CDATA[${a.title}]]></media:title>
+    </item>`;
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>The Global Meridian – International News Wire</title>
+    <title>The Global Meridian – US, Europe &amp; World News Wire</title>
     <link>${siteUrl}</link>
-    <description>Authoritative, verified global journalism from international news bureaus across London, Brussels, Washington, Dubai, Moscow, Beijing, Tokyo, Seoul, New Delhi, and Nairobi.</description>
+    <description>Independent US, UK, European Union &amp; global breaking news covering Washington, Brussels, London, Wall Street, defense, AI technology, and climate policy.</description>
     <language>en-US</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml"/>
@@ -349,11 +389,34 @@ Disallow: /*?view=cms
 Disallow: /*?view=seo
 Disallow: /*?view=submit
 
-# Google Discover, Googlebot, and Google News directives
+# Google Search, Google Discover, Google Images & Google News
 User-agent: Googlebot
 Allow: /
 
 User-agent: Googlebot-News
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Microsoft Bing, MSN & Apple Spotlight/News (US & Europe Traffic)
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Answer Engines (ChatGPT Search, Perplexity, Claude)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 Sitemap: ${siteUrl}/sitemap.xml

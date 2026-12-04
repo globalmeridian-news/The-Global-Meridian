@@ -259,20 +259,27 @@ const MainLayout: React.FC = () => {
         const pageDesc = clampDesc(art.seoDescription || art.summary);
         const canonicalUrl = `${siteUrl}/article/${encodeURIComponent(art.id)}`;
         const heroImg = resolveAbsoluteImageUrl(
-          art.featuredImage?.url || 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1600&q=80',
+          art.featuredImage?.url || '/assets/news/art-160-ai-encryption-pqc-warning.jpg',
           siteUrl,
         );
+        const imgAlt = art.featuredImage?.caption || art.title;
 
         document.title = pageTitle;
         setMetaTag('description', pageDesc);
+        setMetaTag('news_keywords', art.tags.join(', '));
         setMetaTag('og:title', pageTitle, true);
         setMetaTag('og:description', pageDesc, true);
         setMetaTag('og:image', heroImg, true);
+        setMetaTag('og:image:alt', imgAlt, true);
         setMetaTag('og:url', canonicalUrl, true);
         setMetaTag('og:type', 'article', true);
+        setMetaTag('article:published_time', art.publishedAt, true);
+        setMetaTag('article:modified_time', art.updatedAt || art.publishedAt, true);
+        setMetaTag('article:section', art.category, true);
         setMetaTag('twitter:title', pageTitle);
         setMetaTag('twitter:description', pageDesc);
         setMetaTag('twitter:image', heroImg);
+        setMetaTag('twitter:image:alt', imgAlt);
         setCanonicalTag(canonicalUrl);
 
         // Inject validated dynamic JSON-LD NewsArticle, Breadcrumbs & FAQPage schemas (Google Rich Results & AI Search compliant)
@@ -283,9 +290,9 @@ const MainLayout: React.FC = () => {
       }
     }
 
-    let defaultTitle = 'The Global Meridian – International World News & Analysis';
+    let defaultTitle = 'The Global Meridian – Breaking US, Europe & World News';
     let defaultDesc =
-      'Read verified breaking world news, geopolitics, business, technology, and defense coverage across Europe, Asia, the Americas, Middle East, and Africa.';
+      'Independent US, UK, European Union & global breaking news covering Washington, Brussels, London, Wall Street, defense, AI technology, and climate policy.';
     let defaultCanonical = `${siteUrl}/`;
     let breadcrumbItems: Array<{ name: string; item: string }> | null = null;
 
@@ -314,9 +321,9 @@ const MainLayout: React.FC = () => {
         { name: 'Correspondents', item: defaultCanonical },
       ];
     } else if (selectedCategory && selectedCategory !== 'All') {
-      defaultTitle = `${selectedCategory} World News & Analysis – The Global Meridian`;
+      defaultTitle = `${selectedCategory} News – US, Europe & Global | The Global Meridian`;
       defaultDesc = clampDesc(
-        `Latest verified ${selectedCategory} news, analysis, and breaking dispatches from The Global Meridian across Europe, Asia, the Americas, Middle East, and Africa.`,
+        `Latest verified ${selectedCategory} breaking news, policy briefings, and analysis from The Global Meridian across the United States, United Kingdom, European Union, and worldwide.`,
       );
       defaultCanonical = `${siteUrl}/category/${encodeURIComponent(getCategorySlug(selectedCategory))}`;
       breadcrumbItems = [
@@ -325,19 +332,27 @@ const MainLayout: React.FC = () => {
       ];
     }
 
-    const defaultImg = 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80';
+    const defaultImg = `${siteUrl}/assets/news/art-160-ai-encryption-pqc-warning.jpg`;
+    const defaultImgAlt = 'The Global Meridian international breaking news coverage across the United States, Europe, and global bureaus';
 
     document.title = defaultTitle;
     setMetaTag('description', defaultDesc);
     setMetaTag('og:title', defaultTitle, true);
     setMetaTag('og:description', defaultDesc, true);
     setMetaTag('og:image', defaultImg, true);
+    setMetaTag('og:image:alt', defaultImgAlt, true);
     setMetaTag('og:url', defaultCanonical, true);
     setMetaTag('og:type', 'website', true);
     setMetaTag('twitter:title', defaultTitle);
     setMetaTag('twitter:description', defaultDesc);
     setMetaTag('twitter:image', defaultImg);
+    setMetaTag('twitter:image:alt', defaultImgAlt);
     setCanonicalTag(defaultCanonical);
+
+    ['article:published_time', 'article:modified_time', 'article:section'].forEach((prop) => {
+      const el = document.querySelector(`meta[property="${prop}"]`);
+      if (el) el.remove();
+    });
 
     // Inject validated WebSite schema for SearchBox rich snippets
     injectValidatedJsonLd('google-website-schema', generateWebSiteJsonLd(siteUrl));

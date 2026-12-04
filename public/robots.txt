@@ -5,11 +5,34 @@ Disallow: /*?view=cms
 Disallow: /*?view=seo
 Disallow: /*?view=submit
 
-# Google Discover, Googlebot, and Google News directives
+# Google Search, Google Discover, Google Images & Google News
 User-agent: Googlebot
 Allow: /
 
 User-agent: Googlebot-News
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Microsoft Bing, MSN & Apple Spotlight/News (US & Europe Traffic)
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Answer Engines (ChatGPT Search, Perplexity, Claude)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://the-global-meridian.incognito120120.workers.dev/sitemap.xml
