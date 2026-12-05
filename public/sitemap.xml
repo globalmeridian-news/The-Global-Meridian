@@ -3,87 +3,153 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>always</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/world</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/politics</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/business</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/technology</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/science</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/health</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/defense</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/environment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/sports</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/entertainment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/videos</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/photo-stories</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/opinion</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-166</loc>
+    <lastmod>2026-12-04T22:25:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-166-f16-hormuz-drone-rescue.jpg</image:loc>
+      <image:title>US F-16 Fighter Jet Goes Down Near Strait of Hormuz; Pilot Rescued by Drone Boat</image:title>
+      <image:caption>An autonomous U.S. surface drone boat cuts through choppy Strait of Hormuz waters under naval searchlights following the rescue of an ejected U.S. Air Force F-16 pilot.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-167</loc>
+    <lastmod>2026-12-04T21:25:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-167-wall-street-ai-selloff-oecd.jpg</image:loc>
+      <image:title>Nasdaq Drops 2.4%, Nvidia Delays 10-Q &amp; Slumps 8% as OECD Warns of AI Market Crash</image:title>
+      <image:caption>Traders on the New York Stock Exchange floor react as semiconductor and AI equities slide sharply, dragging the Nasdaq Composite down 2.4% on Friday.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-168</loc>
+    <lastmod>2026-12-04T19:50:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-168-supreme-court-g20-diplomacy.jpg</image:loc>
+      <image:title>US Supreme Court Clears Dec 5 Military Firing-Squad Execution; Putin Skips G20</image:title>
+      <image:caption>Press photographers and television crews gather outside the U.S. Supreme Court in Washington at twilight after justices denied an emergency execution stay.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-169</loc>
+    <lastmod>2026-12-04T18:20:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-169-youtube-ai-music-buckingham.jpg</image:loc>
+      <image:title>YouTube to Demonetize AI Music &amp; Detect Deepfakes as King Charles Unveils AI Ethics Charter</image:title>
+      <image:caption>A London audio engineering desk and digital vocal waveform display highlight music industry and platform efforts to detect synthetic AI voice clones.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-170</loc>
+    <lastmod>2026-12-04T16:50:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-170-sarov-nuclear-amazon-drought.jpg</image:loc>
+      <image:title>Five Dead at Russia’s Sarov Nuclear Center as Amazon Drought Grips 28.6% of Brazil</image:title>
+      <image:caption>Perimeter fencing and industrial cooling towers at a snow-covered Russian nuclear research complex where authorities confirmed five workers died in an operational accident.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-171</loc>
+    <lastmod>2026-12-04T15:20:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-171-f1-abu-dhabi-finale-cricket.jpg</image:loc>
+      <image:title>2026 F1 Abu Dhabi GP Finale Opens at Yas Marina; ICC World Cup Qualifier Begins</image:title>
+      <image:caption>Formula 1 cars streak past Yas Marina’s illuminated waterfront circuit during opening Friday sessions for the 2026 Abu Dhabi Grand Prix season finale.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-160</loc>
@@ -1824,32 +1890,32 @@
     </image:image>
   </url>
   <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-2</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-5</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-4</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-5</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-3</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-1</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-2</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-3</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

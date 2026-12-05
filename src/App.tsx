@@ -259,7 +259,7 @@ const MainLayout: React.FC = () => {
         const pageDesc = clampDesc(art.seoDescription || art.summary);
         const canonicalUrl = `${siteUrl}/article/${encodeURIComponent(art.id)}`;
         const heroImg = resolveAbsoluteImageUrl(
-          art.featuredImage?.url || '/assets/news/art-160-ai-encryption-pqc-warning.jpg',
+          art.featuredImage?.url || '/assets/news/art-166-f16-hormuz-drone-rescue.jpg',
           siteUrl,
         );
         const imgAlt = art.featuredImage?.caption || art.title;
@@ -332,7 +332,7 @@ const MainLayout: React.FC = () => {
       ];
     }
 
-    const defaultImg = `${siteUrl}/assets/news/art-160-ai-encryption-pqc-warning.jpg`;
+    const defaultImg = `${siteUrl}/assets/news/art-166-f16-hormuz-drone-rescue.jpg`;
     const defaultImgAlt = 'The Global Meridian international breaking news coverage across the United States, Europe, and global bureaus';
 
     document.title = defaultTitle;
