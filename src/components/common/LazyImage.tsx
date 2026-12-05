@@ -32,18 +32,22 @@ export const LazyImage: React.FC<LazyImageProps> = ({
   onLoaded,
   ...props
 }) => {
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [isLoaded, setIsLoaded] = useState<boolean>(priority);
   const [hasError, setHasError] = useState<boolean>(false);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     setHasError(false);
+    if (priority) {
+      setIsLoaded(true);
+      return;
+    }
     if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       setIsLoaded(true);
     } else {
       setIsLoaded(false);
     }
-  }, [src]);
+  }, [src, priority]);
 
   const handleImageLoad = () => {
     setIsLoaded(true);
@@ -57,14 +61,15 @@ export const LazyImage: React.FC<LazyImageProps> = ({
 
   const currentSrc = hasError ? fallbackSrc : src;
   const focalClass = FOCAL_CLASS_MAP[focalPoint] || 'object-center';
+  const visible = priority || isLoaded;
 
   return (
     <div
       className={`relative overflow-hidden ${aspectRatio} ${placeholderColor} ${className}`}
       style={{ contain: 'paint' }}
     >
-      {/* Subtle pulse placeholder while loading to prevent Cumulative Layout Shift (CLS) */}
-      {!isLoaded && (
+      {/* Subtle pulse placeholder while loading non-priority images to prevent CLS */}
+      {!visible && (
         <div className="absolute inset-0 bg-slate-200 dark:bg-slate-800 animate-pulse pointer-events-none" />
       )}
 
@@ -72,14 +77,16 @@ export const LazyImage: React.FC<LazyImageProps> = ({
         ref={imgRef}
         src={currentSrc}
         alt={alt}
+        width={priority ? 1400 : undefined}
+        height={priority ? 788 : undefined}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
         onLoad={handleImageLoad}
         onError={handleImageError}
-        className={`w-full h-full object-cover ${focalClass} transition-all duration-300 ${imgClassName} ${
-          isLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`w-full h-full object-cover ${focalClass} ${
+          priority ? '' : 'transition-opacity duration-300'
+        } ${imgClassName} ${visible ? 'opacity-100' : 'opacity-0'}`}
         {...props}
       />
     </div>

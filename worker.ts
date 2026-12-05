@@ -29,6 +29,21 @@ function withSeoHeaders(response: Response, noindex = false, canonicalUrl?: stri
   }
 
   if (
+    pathname === '/.well-known/ard.json' ||
+    pathname.endsWith('.json')
+  ) {
+    headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers.set('Access-Control-Allow-Origin', '*');
+    headers.set('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600');
+    headers.set('X-Content-Type-Options', 'nosniff');
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+
+  if (
     pathname === '/sitemap.xml' ||
     pathname === '/news-sitemap.xml' ||
     pathname === '/rss.xml' ||
@@ -69,10 +84,88 @@ function withSeoHeaders(response: Response, noindex = false, canonicalUrl?: stri
 
 const CANONICAL_ORIGIN = 'https://the-global-meridian.incognito120120.workers.dev';
 
+const ARD_MANIFEST = {
+  schema_version: '1.0',
+  name: 'The Global Meridian',
+  description:
+    'Independent international digital newsroom delivering verified US, UK, European Union, and global breaking news, analysis, and bilingual (English/Bengali) reporting.',
+  url: `${CANONICAL_ORIGIN}/`,
+  publisher: {
+    name: 'The Global Meridian',
+    url: `${CANONICAL_ORIGIN}/`,
+    email: 'newsdesk@meridian-news.org',
+  },
+  languages: ['en-US', 'en-GB', 'en', 'bn'],
+  resources: [
+    {
+      name: 'llms-index',
+      type: 'llms-txt',
+      url: `${CANONICAL_ORIGIN}/llms.txt`,
+      media_type: 'text/plain',
+      description: 'Machine-readable directory of top bureaus, editorial trust pages, and latest verified dispatches.',
+    },
+    {
+      name: 'mrss-feed',
+      type: 'rss',
+      url: `${CANONICAL_ORIGIN}/rss.xml`,
+      media_type: 'application/rss+xml',
+      description: 'Full Media RSS (MRSS) syndication feed with timestamps, author credits, and 1400x788 imagery.',
+    },
+    {
+      name: 'sitemap',
+      type: 'sitemap',
+      url: `${CANONICAL_ORIGIN}/sitemap.xml`,
+      media_type: 'application/xml',
+      description: 'Primary XML and Google Image Sitemap covering all published articles, categories, and authors.',
+    },
+    {
+      name: 'news-sitemap',
+      type: 'google-news-sitemap',
+      url: `${CANONICAL_ORIGIN}/news-sitemap.xml`,
+      media_type: 'application/xml',
+      description: 'Google News Sitemap highlighting breaking and recent dispatches.',
+    },
+    {
+      name: 'opensearch',
+      type: 'opensearch',
+      url: `${CANONICAL_ORIGIN}/opensearch.xml`,
+      media_type: 'application/opensearchdescription+xml',
+      description: 'OpenSearch descriptor for querying Global Meridian dispatches.',
+    },
+    {
+      name: 'robots',
+      type: 'robots-txt',
+      url: `${CANONICAL_ORIGIN}/robots.txt`,
+      media_type: 'text/plain',
+      description: 'Crawler directives for Search, News, Discover, and AI answer engines.',
+    },
+  ],
+  trust_policies: {
+    about: `${CANONICAL_ORIGIN}/policy/about-us`,
+    editorial_policy: `${CANONICAL_ORIGIN}/policy/editorial-policy`,
+    fact_checking: `${CANONICAL_ORIGIN}/policy/fact-checking`,
+    corrections: `${CANONICAL_ORIGIN}/policy/corrections-policy`,
+    privacy: `${CANONICAL_ORIGIN}/policy/privacy-policy`,
+    contact: `${CANONICAL_ORIGIN}/policy/contact`,
+  },
+};
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+
+    if (cleanPath === '/.well-known/ard.json') {
+      return new Response(JSON.stringify(ARD_MANIFEST, null, 2), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      });
+    }
 
     if (cleanPath === '/api/vitals') {
       return new Response(null, { status: 204 });

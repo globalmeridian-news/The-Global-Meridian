@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "name": "The Global Meridian",
+  "description": "Independent international digital newsroom delivering verified US, UK, European Union, and global breaking news, analysis, and bilingual (English/Bengali) reporting.",
+  "url": "https://the-global-meridian.incognito120120.workers.dev/",
+  "publisher": {
+    "name": "The Global Meridian",
+    "url": "https://the-global-meridian.incognito120120.workers.dev/",
+    "email": "newsdesk@meridian-news.org"
+  },
+  "languages": ["en-US", "en-GB", "en", "bn"],
+  "resources": [
+    {
+      "name": "llms-index",
+      "type": "llms-txt",
+      "url": "https://the-global-meridian.incognito120120.workers.dev/llms.txt",
+      "media_type": "text/plain",
+      "description": "Machine-readable directory of top bureaus, editorial trust pages, and latest verified dispatches."
+    },
+    {
+      "name": "mrss-feed",
+      "type": "rss",
+      "url": "https://the-global-meridian.incognito120120.workers.dev/rss.xml",
+      "media_type": "application/rss+xml",
+      "description": "Full Media RSS (MRSS) syndication feed with timestamps, author credits, and 1400x788 imagery."
+    },
+    {
+      "name": "sitemap",
+      "type": "sitemap",
+      "url": "https://the-global-meridian.incognito120120.workers.dev/sitemap.xml",
+      "media_type": "application/xml",
+      "description": "Primary XML and Google Image Sitemap covering all published articles, categories, and authors."
+    },
+    {
+      "name": "news-sitemap",
+      "type": "google-news-sitemap",
+      "url": "https://the-global-meridian.incognito120120.workers.dev/news-sitemap.xml",
+      "media_type": "application/xml",
+      "description": "Google News Sitemap highlighting breaking and recent dispatches."
+    },
+    {
+      "name": "opensearch",
+      "type": "opensearch",
+      "url": "https://the-global-meridian.incognito120120.workers.dev/opensearch.xml",
+      "media_type": "application/opensearchdescription+xml",
+      "description": "OpenSearch descriptor for querying Global Meridian dispatches."
+    },
+    {
+      "name": "robots",
+      "type": "robots-txt",
+      "url": "https://the-global-meridian.incognito120120.workers.dev/robots.txt",
+      "media_type": "text/plain",
+      "description": "Crawler directives for Search, News, Discover, and AI answer engines."
+    }
+  ],
+  "trust_policies": {
+    "about": "https://the-global-meridian.incognito120120.workers.dev/policy/about-us",
+    "editorial_policy": "https://the-global-meridian.incognito120120.workers.dev/policy/editorial-policy",
+    "fact_checking": "https://the-global-meridian.incognito120120.workers.dev/policy/fact-checking",
+    "corrections": "https://the-global-meridian.incognito120120.workers.dev/policy/corrections-policy",
+    "privacy": "https://the-global-meridian.incognito120120.workers.dev/policy/privacy-policy",
+    "contact": "https://the-global-meridian.incognito120120.workers.dev/policy/contact"
+  }
+}

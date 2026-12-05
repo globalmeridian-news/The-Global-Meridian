@@ -226,6 +226,18 @@ function seoPrerenderPlugin(): Plugin {
 
   return {
     name: 'global-meridian-seo-prerender',
+    configureServer(server) {
+      server.middlewares.use('/.well-known/ard.json', (_req, res, next) => {
+        const ardPath = path.resolve(import.meta.dirname, 'public/.well-known/ard.json');
+        if (fs.existsSync(ardPath)) {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Access-Control-Allow-Origin', '*');
+          res.end(fs.readFileSync(ardPath, 'utf8'));
+          return;
+        }
+        next();
+      });
+    },
     transformIndexHtml(html) {
       const published = INITIAL_ARTICLES.filter((a) => a.status === 'published');
 

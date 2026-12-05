@@ -144,8 +144,12 @@ export const HeroGrid: React.FC = () => {
                 className="flex items-center gap-2 text-xs text-slate-600 hover:text-red-700"
               >
                 <img
-                  src={heroArticle.author.avatar}
+                  src={heroArticle.author.avatar.replace('w=300&q=80', 'w=96&h=96&q=75')}
                   alt={heroArticle.author.name}
+                  width={24}
+                  height={24}
+                  loading="lazy"
+                  decoding="async"
                   className="w-6 h-6 rounded-full object-cover ring-1 ring-slate-200"
                 />
                 <span className="font-semibold text-slate-900">{heroArticle.author.name}</span>

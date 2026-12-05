@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { NewsProvider, useNews } from './context/NewsContext';
 import { CategoryType } from './types/news';
 import { Header } from './components/layout/Header';
@@ -7,19 +7,40 @@ import { Footer } from './components/layout/Footer';
 import { HeroGrid } from './components/home/HeroGrid';
 import { LatestFeed } from './components/home/LatestFeed';
 import { CategorySection } from './components/home/CategorySection';
-import { VideoReportsSection } from './components/home/VideoReportsSection';
-import { PhotoStoriesSection } from './components/home/PhotoStoriesSection';
-import { ArticleView } from './components/article/ArticleView';
-import { AdminDashboard } from './components/cms/AdminDashboard';
-import { SubmitNewsModal } from './components/public/SubmitNewsModal';
-import { SearchModal } from './components/public/SearchModal';
-import { PolicyPages } from './components/public/PolicyPages';
-import { SeoModal } from './components/public/SeoModal';
-import { BookmarksModal } from './components/public/BookmarksModal';
-import { AdminLoginModal } from './components/auth/AdminLoginModal';
 import { AdminFloatingBar } from './components/layout/AdminFloatingBar';
 import { AdBanner } from './components/public/AdBanner';
 import { LazyBoundary } from './components/common/LazyBoundary';
+
+const VideoReportsSection = lazy(() =>
+  import('./components/home/VideoReportsSection').then((m) => ({ default: m.VideoReportsSection })),
+);
+const PhotoStoriesSection = lazy(() =>
+  import('./components/home/PhotoStoriesSection').then((m) => ({ default: m.PhotoStoriesSection })),
+);
+const ArticleView = lazy(() =>
+  import('./components/article/ArticleView').then((m) => ({ default: m.ArticleView })),
+);
+const AdminDashboard = lazy(() =>
+  import('./components/cms/AdminDashboard').then((m) => ({ default: m.AdminDashboard })),
+);
+const SubmitNewsModal = lazy(() =>
+  import('./components/public/SubmitNewsModal').then((m) => ({ default: m.SubmitNewsModal })),
+);
+const SearchModal = lazy(() =>
+  import('./components/public/SearchModal').then((m) => ({ default: m.SearchModal })),
+);
+const PolicyPages = lazy(() =>
+  import('./components/public/PolicyPages').then((m) => ({ default: m.PolicyPages })),
+);
+const SeoModal = lazy(() =>
+  import('./components/public/SeoModal').then((m) => ({ default: m.SeoModal })),
+);
+const BookmarksModal = lazy(() =>
+  import('./components/public/BookmarksModal').then((m) => ({ default: m.BookmarksModal })),
+);
+const AdminLoginModal = lazy(() =>
+  import('./components/auth/AdminLoginModal').then((m) => ({ default: m.AdminLoginModal })),
+);
 import { generateNewsArticleJsonLd, generateBreadcrumbJsonLd, generateArticleFaqJsonLd, generateWebSiteJsonLd, getSiteUrl, resolveAbsoluteImageUrl } from './utils/seo';
 import { injectValidatedJsonLd, removeValidatedJsonLd } from './utils/schemaValidator';
 import { useCoreWebVitals } from './hooks/useCoreWebVitals';
@@ -420,12 +441,16 @@ const MainLayout: React.FC = () => {
 
                 {/* Video Dispatch & Broadcasts (Lazy Loaded) */}
                 <LazyBoundary minHeight="350px" rootMargin="250px">
-                  <VideoReportsSection />
+                  <Suspense fallback={null}>
+                    <VideoReportsSection />
+                  </Suspense>
                 </LazyBoundary>
 
                 {/* Visual Photo Stories (Lazy Loaded) */}
                 <LazyBoundary minHeight="320px" rootMargin="250px">
-                  <PhotoStoriesSection />
+                  <Suspense fallback={null}>
+                    <PhotoStoriesSection />
+                  </Suspense>
                 </LazyBoundary>
               </>
             ) : (
@@ -438,21 +463,43 @@ const MainLayout: React.FC = () => {
         )}
 
         {/* Article Reader Page */}
-        {activeView === 'article' && <ArticleView />}
+        {activeView === 'article' && (
+          <Suspense fallback={<div className="max-w-4xl mx-auto px-4 py-12 text-center text-sm text-slate-500">Loading dispatch...</div>}>
+            <ArticleView />
+          </Suspense>
+        )}
 
         {/* Newsroom CMS Studio */}
-        {activeView === 'cms' && <AdminDashboard />}
+        {activeView === 'cms' && (
+          <Suspense fallback={<div className="max-w-7xl mx-auto px-4 py-12 text-center text-sm text-slate-500">Loading studio...</div>}>
+            <AdminDashboard />
+          </Suspense>
+        )}
 
         {/* Policy & About & Author Pages */}
-        {(activeView === 'policy' || activeView === 'author') && <PolicyPages />}
+        {(activeView === 'policy' || activeView === 'author') && (
+          <Suspense fallback={<div className="max-w-4xl mx-auto px-4 py-12 text-center text-sm text-slate-500">Loading page...</div>}>
+            <PolicyPages />
+          </Suspense>
+        )}
       </main>
 
       {/* Modals & Overlays */}
-      {activeView === 'submit' && <SubmitNewsModal />}
-      {activeView === 'search' && <SearchModal />}
+      {activeView === 'submit' && (
+        <Suspense fallback={null}>
+          <SubmitNewsModal />
+        </Suspense>
+      )}
+      {activeView === 'search' && (
+        <Suspense fallback={null}>
+          <SearchModal />
+        </Suspense>
+      )}
       {activeView === 'seo' && (
         isAuthenticated ? (
-          <SeoModal />
+          <Suspense fallback={null}>
+            <SeoModal />
+          </Suspense>
         ) : (
           <div className="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-xl p-6 max-w-md w-full text-center space-y-4 shadow-2xl animate-in zoom-in-95">
@@ -489,13 +536,19 @@ const MainLayout: React.FC = () => {
         )
       )}
 
-      <AdminLoginModal
-        isOpen={isLoginModalOpen}
-        onClose={() => setIsLoginModalOpen(false)}
-      />
+      {isLoginModalOpen && (
+        <Suspense fallback={null}>
+          <AdminLoginModal
+            isOpen={isLoginModalOpen}
+            onClose={() => setIsLoginModalOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Reader Saved Articles / Bookmarks Modal */}
-      <BookmarksModal />
+      <Suspense fallback={null}>
+        <BookmarksModal />
+      </Suspense>
 
       {/* Floating Reader / Admin Mode Switcher */}
       <AdminFloatingBar />

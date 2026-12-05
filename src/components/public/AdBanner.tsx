@@ -8,6 +8,25 @@ interface Props {
   className?: string;
 }
 
+function getOptimizedAdImageUrl(url: string | undefined, position: AdPosition): string | undefined {
+  if (!url) return url;
+  if (!url.includes('images.unsplash.com')) return url;
+
+  const targetParams =
+    position === 'header_top'
+      ? 'w=200&h=120&q=75'
+      : position === 'home_middle'
+      ? 'w=960&q=75'
+      : 'w=400&q=75';
+
+  if (/[?&]w=\d+/.test(url)) {
+    return url
+      .replace(/([?&])w=\d+/g, `$1${targetParams.split('&')[0]}`)
+      .replace(/([?&])q=\d+/g, '$1q=75') + (position === 'header_top' && !/[?&]h=/.test(url) ? '&h=120' : '');
+  }
+  return url;
+}
+
 export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
   const { ads, recordAdClick, currentLanguage } = useNews();
   const [imgError, setImgError] = useState(false);
@@ -18,6 +37,7 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
   if (!activeAd) return null;
 
   const isBn = currentLanguage === 'bn';
+  const optimizedImageUrl = getOptimizedAdImageUrl(activeAd.imageUrl, position);
 
   return (
     <div
@@ -43,10 +63,13 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
         {position === 'header_top' && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-2.5 sm:p-3.5 bg-linear-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white min-h-[64px] border border-emerald-700/40 rounded-lg shadow-xs">
             <div className="flex items-center gap-3.5 w-full sm:w-auto">
-              {activeAd.imageUrl && !imgError ? (
+              {optimizedImageUrl && !imgError ? (
                 <img
-                  src={activeAd.imageUrl}
+                  src={optimizedImageUrl}
                   alt={activeAd.title}
+                  width={80}
+                  height={48}
+                  decoding="async"
                   onError={() => setImgError(true)}
                   className="w-16 h-12 sm:w-20 sm:h-12 object-cover rounded-md shadow-sm shrink-0 border border-emerald-500/30"
                 />
@@ -59,9 +82,9 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
                 <span className="text-[10px] text-emerald-300 font-bold uppercase tracking-wider block">
                   {activeAd.sponsorName}
                 </span>
-                <h4 className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-emerald-200 transition-colors">
+                <p className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-emerald-200 transition-colors">
                   {activeAd.title}
-                </h4>
+                </p>
               </div>
             </div>
             <span className="hidden md:inline-flex bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-full transition-colors shrink-0 shadow-xs">
@@ -72,10 +95,14 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
 
         {position === 'home_middle' && (
           <div className="relative aspect-21/9 sm:aspect-16/5 w-full bg-slate-900 overflow-hidden">
-            {activeAd.imageUrl && !imgError && (
+            {optimizedImageUrl && !imgError && (
               <img
-                src={activeAd.imageUrl}
+                src={optimizedImageUrl}
                 alt={activeAd.title}
+                width={960}
+                height={320}
+                loading="lazy"
+                decoding="async"
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500 opacity-90"
               />
@@ -84,19 +111,23 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
               <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider">
                 {activeAd.sponsorName}
               </span>
-              <h3 className="font-serif-headline text-base sm:text-xl md:text-2xl font-bold group-hover:text-amber-300 transition-colors line-clamp-1">
+              <p className="font-serif-headline text-base sm:text-xl md:text-2xl font-bold group-hover:text-amber-300 transition-colors line-clamp-1">
                 {activeAd.title}
-              </h3>
+              </p>
             </div>
           </div>
         )}
 
         {position === 'article_inline' && (
           <div className="my-6 p-4 rounded-lg bg-amber-50/60 border border-amber-200 flex flex-col sm:flex-row items-center gap-4">
-            {activeAd.imageUrl && !imgError && (
+            {optimizedImageUrl && !imgError && (
               <img
-                src={activeAd.imageUrl}
+                src={optimizedImageUrl}
                 alt={activeAd.title}
+                width={160}
+                height={112}
+                loading="lazy"
+                decoding="async"
                 onError={() => setImgError(true)}
                 className="w-full sm:w-40 h-28 object-cover rounded-md shadow-2xs"
               />
@@ -105,9 +136,9 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
               <span className="text-[10px] text-amber-900 font-bold uppercase tracking-wider block mb-1">
                 {isBn ? 'স্পন্সরড অংশীদার' : 'Sponsored Feature'} &middot; {activeAd.sponsorName}
               </span>
-              <h4 className="font-bold text-slate-950 text-base leading-snug group-hover:text-red-700 transition-colors mb-2">
+              <p className="font-bold text-slate-950 text-base leading-snug group-hover:text-red-700 transition-colors mb-2">
                 {activeAd.title}
-              </h4>
+              </p>
               <span className="inline-block text-xs font-bold text-red-700 group-hover:underline">
                 {isBn ? 'বিজ্ঞাপন দেখুন' : 'Visit Sponsor'} &rarr;
               </span>
@@ -117,10 +148,14 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
 
         {position === 'article_sidebar' && (
           <div className="bg-slate-900 text-white rounded overflow-hidden">
-            {activeAd.imageUrl && !imgError && (
+            {optimizedImageUrl && !imgError && (
               <img
-                src={activeAd.imageUrl}
+                src={optimizedImageUrl}
                 alt={activeAd.title}
+                width={320}
+                height={200}
+                loading="lazy"
+                decoding="async"
                 onError={() => setImgError(true)}
                 className="w-full aspect-16/10 object-cover"
               />
@@ -129,9 +164,9 @@ export const AdBanner: React.FC<Props> = ({ position, className = '' }) => {
               <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block mb-0.5">
                 {activeAd.sponsorName}
               </span>
-              <h4 className="text-xs font-bold text-slate-100 group-hover:text-amber-300 transition-colors line-clamp-2 mb-2">
+              <p className="text-xs font-bold text-slate-100 group-hover:text-amber-300 transition-colors line-clamp-2 mb-2">
                 {activeAd.title}
-              </h4>
+              </p>
               <span className="text-[11px] text-amber-400 font-semibold group-hover:underline">
                 {isBn ? 'বিস্তারিত দেখুন' : 'Explore'} &rarr;
               </span>

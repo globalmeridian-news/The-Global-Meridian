@@ -21,7 +21,7 @@ export const BATCH_DEC05_TRENDING: Article[] = [
       url: '/assets/news/art-166-f16-hormuz-drone-rescue.jpg',
       thumbnailUrl: '/assets/news/art-166-f16-hormuz-drone-rescue.jpg',
       filename: 'art-166-f16-hormuz-drone-rescue.jpg',
-      sizeBytes: 201288,
+      sizeBytes: 163545,
       caption: 'An autonomous U.S. surface drone boat cuts through choppy Strait of Hormuz waters under naval searchlights following the rescue of an ejected U.S. Air Force F-16 pilot.',
       caption_bn: 'হরমুজ প্রণালির উত্তাল সাগরে মার্কিন এফ-১৬ যুদ্ধবিমানের পাইলট উদ্ধারের পর চালকবিহীন মার্কিন নৌ-ড্রোন ও টহল জাহাজের অভিযান।',
       credit: 'Meridian Defense & Naval Desk',
