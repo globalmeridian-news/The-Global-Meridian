@@ -2,6 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-172</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T09:30:00Z</news:publication_date>
+      <news:title><![CDATA[Israel Says Gaza Strike Killed Hamas Chief Nafez Sbeih Amid Doha Forum Deadlock]]></news:title>
+      <news:keywords><![CDATA[Gaza Ceasefire, Nafez Sbeih, Doha Forum, Middle East, Israel Hamas]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-173</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:45:00Z</news:publication_date>
+      <news:title><![CDATA[MI6 Chief Warns of Catastrophic AI Risks as Labs Fast-Track Post-Quantum Security]]></news:title>
+      <news:keywords><![CDATA[MI6 Blaise Metreweli, AI Safety, Post-Quantum Cryptography, OpenAI, Anthropic]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-174</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T07:50:00Z</news:publication_date>
+      <news:title><![CDATA[Trump Headlines TSMC Arizona Expansion With Apple, AMD and Qualcomm CEOs]]></news:title>
+      <news:keywords><![CDATA[TSMC Arizona, Donald Trump, Apple AMD Qualcomm, US Semiconductors, AI Chips]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-175</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:40:00Z</news:publication_date>
+      <news:title><![CDATA[Pakistan Ends Reko Diq Mine Siege After 8 Hostages Killed; US Probes Hormuz Crash]]></news:title>
+      <news:keywords><![CDATA[Reko Diq Balochistan, Pakistan Security, Strait of Hormuz, US CENTCOM, Barrick Mining]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-176</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:30:00Z</news:publication_date>
+      <news:title><![CDATA[Ukraine St. Nicholas Day Strikes Injure 24; Croatia Expels Attaché; Bolton Sentenced]]></news:title>
+      <news:keywords><![CDATA[Ukraine War, Croatia Iran Expulsion, John Bolton, European Security, US Justice]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-177</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T04:15:00Z</news:publication_date>
+      <news:title><![CDATA[MH370 Search Resumes in Southern Indian Ocean With Ocean Infinity Robotics]]></news:title>
+      <news:keywords><![CDATA[MH370 Search, Ocean Infinity, Southern Indian Ocean, Marine Robotics, Aviation]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-166</loc>
     <news:news>
       <news:publication>
@@ -71,78 +143,6 @@
       <news:publication_date>2026-12-04T15:15:00Z</news:publication_date>
       <news:title><![CDATA[2026 F1 Abu Dhabi GP Finale Opens at Yas Marina; ICC World Cup Qualifier Begins]]></news:title>
       <news:keywords><![CDATA[Abu Dhabi GP, Formula 1 2026, ICC Cricket Qualifier, Yas Marina, Arabian Oryx]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-160</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T22:15:00Z</news:publication_date>
-      <news:title><![CDATA[NSA & 8 Tech Giants Issue Urgent Post-Quantum Encryption Warning; Bitcoin Drops 14%]]></news:title>
-      <news:keywords><![CDATA[Post-Quantum Cryptography, NSA Cybersecurity, AI Encryption Threat, Bitcoin Crash, Palo Alto Networks]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-161</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T20:45:00Z</news:publication_date>
-      <news:title><![CDATA[Jensen Huang Testifies Before US Senate as EU Launches First GPU Compute Futures]]></news:title>
-      <news:keywords><![CDATA[Jensen Huang, Senate Banking Committee, EU Compute Futures, Wall Street, US Economy]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-162</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:10:00Z</news:publication_date>
-      <news:title><![CDATA[Polish Military Chief Warns NATO Lacks Air Defense Against Russian Missiles]]></news:title>
-      <news:keywords><![CDATA[Poland NATO, Wieslaw Kukula, NATO Air Defense, European Security, Russian Missiles]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-163</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T17:30:00Z</news:publication_date>
-      <news:title><![CDATA[European Climate Wargames Warn of Institutional Shock Under Rapid AMOC Collapse]]></news:title>
-      <news:keywords><![CDATA[AMOC Collapse, European Climate Risk, Extreme Weather, Climate Attribution, Nordic Security]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-164</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T15:50:00Z</news:publication_date>
-      <news:title><![CDATA[Thailand Confirms Cyberattack on Prime Minister’s Office & Consular Systems]]></news:title>
-      <news:keywords><![CDATA[Thailand Cyberattack, Government Data Breach, Southeast Asia, State Cybersecurity, IMF]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-165</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T14:20:00Z</news:publication_date>
-      <news:title><![CDATA[MLB Locks Out Players After CBA Expires Over Salary Cap Dispute]]></news:title>
-      <news:keywords><![CDATA[MLB Lockout, Baseball CBA, MLBPA, Salary Cap, US Sports]]></news:keywords>
     </news:news>
   </url>
 </urlset>
