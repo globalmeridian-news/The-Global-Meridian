@@ -291,12 +291,14 @@ const MainLayout: React.FC = () => {
         setMetaTag('og:title', pageTitle, true);
         setMetaTag('og:description', pageDesc, true);
         setMetaTag('og:image', heroImg, true);
+        setMetaTag('og:image:secure_url', heroImg, true);
         setMetaTag('og:image:alt', imgAlt, true);
         setMetaTag('og:url', canonicalUrl, true);
         setMetaTag('og:type', 'article', true);
         setMetaTag('article:published_time', art.publishedAt, true);
         setMetaTag('article:modified_time', art.updatedAt || art.publishedAt, true);
         setMetaTag('article:section', art.category, true);
+        setMetaTag('twitter:url', canonicalUrl);
         setMetaTag('twitter:title', pageTitle);
         setMetaTag('twitter:description', pageDesc);
         setMetaTag('twitter:image', heroImg);
@@ -361,9 +363,11 @@ const MainLayout: React.FC = () => {
     setMetaTag('og:title', defaultTitle, true);
     setMetaTag('og:description', defaultDesc, true);
     setMetaTag('og:image', defaultImg, true);
+    setMetaTag('og:image:secure_url', defaultImg, true);
     setMetaTag('og:image:alt', defaultImgAlt, true);
     setMetaTag('og:url', defaultCanonical, true);
     setMetaTag('og:type', 'website', true);
+    setMetaTag('twitter:url', defaultCanonical);
     setMetaTag('twitter:title', defaultTitle);
     setMetaTag('twitter:description', defaultDesc);
     setMetaTag('twitter:image', defaultImg);

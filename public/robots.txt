@@ -35,5 +35,21 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+# Social Media & Messaging Link Preview Crawlers (X / Twitter, Meta, LinkedIn, WhatsApp, Telegram)
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
 Sitemap: https://the-global-meridian.incognito120120.workers.dev/sitemap.xml
 Sitemap: https://the-global-meridian.incognito120120.workers.dev/news-sitemap.xml

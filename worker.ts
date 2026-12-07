@@ -20,6 +20,8 @@ function withSeoHeaders(response: Response, noindex = false, canonicalUrl?: stri
     pathname === '/apple-touch-icon.png'
   ) {
     headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    headers.set('Access-Control-Allow-Origin', '*');
+    headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
     headers.set('X-Content-Type-Options', 'nosniff');
     return new Response(response.body, {
       status: response.status,

@@ -122,12 +122,20 @@ function replaceMetaAndCanonical(
       `<meta property="og:image" content="${safeImg}" />`,
     )
     .replace(
+      /<meta property="og:image:secure_url" content="[^"]*"\s*\/>/,
+      `<meta property="og:image:secure_url" content="${safeImg}" />`,
+    )
+    .replace(
       /<meta property="og:image:alt" content="[^"]*"\s*\/>/,
       `<meta property="og:image:alt" content="${safeImgAlt}" />`,
     )
     .replace(
       /<meta property="og:url" content="[^"]*"\s*\/>/,
       `<meta property="og:url" content="${safeUrl}" />`,
+    )
+    .replace(
+      /<meta name="twitter:url" content="[^"]*"\s*\/>/,
+      `<meta name="twitter:url" content="${safeUrl}" />`,
     )
     .replace(
       /<meta name="twitter:title" content="[^"]*"\s*\/>/,
