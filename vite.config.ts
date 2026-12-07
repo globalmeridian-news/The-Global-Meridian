@@ -45,7 +45,7 @@ function buildArticleCanonicalUrl(art: Article): string {
 }
 
 function resolveSiteImageUrl(url?: string): string {
-  const fallback = `${SITE_URL}/assets/news/art-172-gaza-doha-diplomacy.jpg`;
+  const fallback = `${SITE_URL}/assets/news/art-178-riyadh-israel-crisis.jpg`;
   const raw = url || fallback;
   if (/^https?:\/\//i.test(raw)) return raw;
   return `${SITE_URL}${raw.startsWith('/') ? raw : `/${raw}`}`;
@@ -279,7 +279,7 @@ function seoPrerenderPlugin(): Plugin {
       const topDispatches = published.slice(0, 12);
       const archiveDispatches = published.slice(12);
       const leadArticle = topDispatches[0];
-      const leadImgUrl = leadArticle?.featuredImage?.url || '/assets/news/art-172-gaza-doha-diplomacy.jpg';
+      const leadImgUrl = leadArticle?.featuredImage?.url || '/assets/news/art-178-riyadh-israel-crisis.jpg';
 
       const articleMarkup = topDispatches
         .map((art, idx) => {
@@ -679,7 +679,7 @@ ${catItemsHtml}
           description: optimizeMetaDescription(pol.desc),
           canonicalUrl,
           ogType: 'website',
-          imageUrl: `${SITE_URL}/assets/news/art-172-gaza-doha-diplomacy.jpg`,
+          imageUrl: `${SITE_URL}/assets/news/art-178-riyadh-israel-crisis.jpg`,
           extraSchemasJsonLd: `<script type="application/ld+json" id="breadcrumbs-schema">${escapeJsonScript(polBreadcrumbJsonLd)}</script>`,
           bodyShell,
         });

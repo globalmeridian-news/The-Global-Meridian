@@ -8,7 +8,7 @@ const COMMENTS_STORAGE_KEY = 'meridian_comments_v1';
 const SUBMISSIONS_STORAGE_KEY = 'meridian_submissions_v1';
 const MEDIA_CUSTOM_KEY = 'meridian_media_custom_v1';
 const MEDIA_DELETED_KEY = 'meridian_media_deleted_v1';
-const HOMEPAGE_CONFIG_KEY = 'meridian_homepage_config_v28';
+const HOMEPAGE_CONFIG_KEY = 'meridian_homepage_config_v29';
 const AUDIT_LOGS_KEY = 'meridian_audit_logs_v1';
 const ADS_STORAGE_KEY = 'meridian_ads_v1';
 const TEAM_USERS_KEY = 'meridian_team_users_v1';
@@ -28,7 +28,7 @@ interface ArticleStatDelta {
 const LEGACY_STORAGE_KEYS = [
   ...Array.from({ length: 16 }, (_, i) => `meridian_articles_v${i + 1}`),
   ...Array.from({ length: 6 }, (_, i) => `meridian_media_v${i + 1}`),
-  ...Array.from({ length: 27 }, (_, i) => `meridian_homepage_config_v${i + 1}`),
+  ...Array.from({ length: 28 }, (_, i) => `meridian_homepage_config_v${i + 1}`),
 ];
 
 function pruneLegacyStorageKeys(clearTransCache = false): void {
@@ -202,8 +202,8 @@ export const DEFAULT_ADMIN_CREDENTIALS: AdminCredentials = {
 };
 
 export const DEFAULT_HOMEPAGE_CONFIG: HomepageConfig = {
-  heroArticleId: 'art-172',
-  breakingArticleIds: ['art-172', 'art-173', 'art-174', 'art-175', 'art-176', 'art-166', 'art-167'],
+  heroArticleId: 'art-178',
+  breakingArticleIds: ['art-178', 'art-179', 'art-180', 'art-172', 'art-173', 'art-174', 'art-175'],
   sections: [
     { id: 'sec-world', name: 'World News', category: 'World', visible: true, order: 1, limit: 4 },
     { id: 'sec-politics', name: 'Global Politics', category: 'Politics', visible: true, order: 2, limit: 3 },
@@ -233,23 +233,23 @@ const INITIAL_COMMENTS: Comment[] = [
   },
   {
     id: 'comm-1',
-    articleId: 'art-1',
+    articleId: 'art-178',
     userName: 'Ambassador Carl Lindqvist',
     userEmail: 'c.lindqvist@diplomacy-watch.se',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=120&q=80',
-    content: 'A genuinely pivotal precedent in international law. Retaining obligatory human command loops in defense algorithmic triggers was the only sustainable consensus position.',
-    createdAt: '2026-10-06T19:15:00Z',
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=96&h=96&q=75',
+    content: 'Stabilizing Red Sea and Gulf sky defenses alongside parliamentary clarity in Jerusalem will be decisive for regional diplomacy this winter.',
+    createdAt: '2026-12-07T08:15:00Z',
     likes: 24,
     status: 'approved',
     replies: [
       {
         id: 'comm-1-1',
-        articleId: 'art-1',
+        articleId: 'art-178',
         userName: 'Dr. Priya Raman',
         userEmail: 'priya.raman@tech-ethics.org',
-        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80',
-        content: 'Agreed. The verification timetable will now be the real test. Having independent testing hubs in Geneva and Singapore provides strong neutral footing.',
-        createdAt: '2026-10-06T19:25:00Z',
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=75',
+        content: 'Agreed. Regional mediators and European missions are watching whether coalition talks alter ceasefire monitoring.',
+        createdAt: '2026-12-07T08:25:00Z',
         likes: 11,
         status: 'approved',
       },
@@ -257,11 +257,11 @@ const INITIAL_COMMENTS: Comment[] = [
   },
   {
     id: 'comm-2',
-    articleId: 'art-2',
+    articleId: 'art-179',
     userName: 'Stefan Meier',
     userEmail: 's.meier@photonics-corp.de',
-    content: 'The 80% thermal drop is revolutionary for ultra-dense compute clusters. Dresden’s cleanroom supply ecosystem is well primed for Indium Phosphide wafer handling.',
-    createdAt: '2026-10-06T18:05:00Z',
+    content: 'Continuous 23-hour U.S. equity liquidity bridges European and Asian risk desks right as neocloud capital discipline takes center stage.',
+    createdAt: '2026-12-07T07:40:00Z',
     likes: 18,
     status: 'approved',
   },

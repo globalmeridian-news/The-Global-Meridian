@@ -3,87 +3,153 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>always</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/world</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/politics</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/business</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/technology</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/science</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/health</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/defense</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/environment</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/sports</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/entertainment</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/videos</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/photo-stories</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/category/opinion</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-178</loc>
+    <lastmod>2026-12-07T08:05:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-178-riyadh-israel-crisis.jpg</image:loc>
+      <image:title>Houthi Strike Hits Riyadh Al Faisaliah Tower as Eisenkot Forms Israel Coalition</image:title>
+      <image:caption>Security patrols move along a central Riyadh highway beneath illuminated commercial towers after regional air defenses responded to cross-border drone alerts.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-179</loc>
+    <lastmod>2026-12-07T07:25:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-179-wallstreet-23h-neocloud.jpg</image:loc>
+      <image:title>Nasdaq &amp; NYSE Launch 23-Hour Trading as Neocloud AI Spending Faces 40% Cut</image:title>
+      <image:caption>International equity traders monitor Wall Street and Asian market index boards during extended overnight trading hours.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-180</loc>
+    <lastmod>2026-12-07T06:50:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-180-lg-battery-cyber-chips.jpg</image:loc>
+      <image:title>LG Energy Solution Halts Plants After Cyberattack as US Chip Curbs Widen AI Gap</image:title>
+      <image:caption>Automated battery cell assembly lines stand idle while cleanroom engineers inspect offline diagnostic consoles following network containment protocols.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-181</loc>
+    <lastmod>2026-12-07T05:50:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-181-verstappen-abu-dhabi-win.jpg</image:loc>
+      <image:title>Verstappen Wins Record Sixth Abu Dhabi GP With Penultimate-Lap Pass on Piastri</image:title>
+      <image:caption>Formula 1 cars battle wheel-to-wheel under Yas Marina floodlights as sparks fly into the final braking zone of the 2026 Abu Dhabi Grand Prix.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-182</loc>
+    <lastmod>2026-12-07T05:05:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-182-pentagon-incorrect-targeting.jpg</image:loc>
+      <image:title>Pentagon Replaces Friendly Fire With Incorrect Targeting Amid F-16 Crash Probe</image:title>
+      <image:caption>A defense official addresses correspondents in front of an illuminated maritime surveillance display in Washington.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-183</loc>
+    <lastmod>2026-12-07T04:05:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-183-nigeria-plateau-crisis.jpg</image:loc>
+      <image:title>Nigeria Plateau State Attacks Kill at Least 72 and Destroy Over 1,000 Homes</image:title>
+      <image:caption>Humanitarian aid convoys travel along rural highland roads in north-central Nigeria as displaced families seek shelter following coordinated attacks.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-172</loc>
@@ -1769,219 +1835,32 @@
     </image:image>
   </url>
   <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-21</loc>
-    <lastmod>2026-10-11T04:15:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1673296630925-a16a5592cc14?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>UN Security Council Adopts Geneva Humanitarian Framework</image:title>
-      <image:caption>Diplomats convene at the Palais des Nations in Geneva to ratify multilateral humanitarian inspection protocols.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-22</loc>
-    <lastmod>2026-10-11T03:50:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>European Regulators Enforce Open-Source AI Audit Standards</image:title>
-      <image:caption>European supercomputing centers validate open-weight language and scientific foundation models against standardized audit suites.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-23</loc>
-    <lastmod>2026-10-11T02:20:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>Gulf &amp; Mediterranean Utilities Advance $15B Clean Power Link</image:title>
-      <image:caption>High-voltage transmission corridors link desert photovoltaic arrays across the Eastern Mediterranean toward European power grids.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-24</loc>
-    <lastmod>2026-10-11T01:40:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-24-lunar-south-pole-shackleton.jpg</image:loc>
-      <image:title>Orbital Radar Confirms Subsurface Water Ice at Lunar South Pole</image:title>
-      <image:caption>NASA Lunar Reconnaissance Orbiter view of Shackleton Crater near the Moon’s south pole, where orbital radar confirms subsurface water-ice deposits.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-9</loc>
-    <lastmod>2026-10-10T06:10:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>Nairobi Climate Summit Sets Rules for $100B Loss and Damage Fund</image:title>
-      <image:caption>Environmental policymakers in Nairobi adopt automated parametric disbursement rules for climate-vulnerable nations.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-10</loc>
-    <lastmod>2026-10-10T05:00:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>Tokyo–Zurich Team Demonstrates 10,000km Quantum Optical Relay</image:title>
-      <image:caption>Quantum photonics researchers calibrate adaptive laser telemetry tracking high-orbit entanglement repeaters.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-11</loc>
-    <lastmod>2026-10-09T23:15:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>Sudan Utility Races to Restore Omdurman Grid After Drone Hits</image:title>
-      <image:caption>High-voltage transmission corridors and step-down transformer yards remain vulnerable chokepoints across Sudan’s power network.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-12</loc>
-    <lastmod>2026-10-09T19:30:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>WHO Prequalifies 94% Effective Dual Dengue &amp; Chikungunya Vaccine</image:title>
-      <image:caption>Cold-chain filling lines prepare initial regional immunization batches following WHO prequalification clearance.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-13</loc>
-    <lastmod>2026-10-09T15:00:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>World Athletics Ratifies Sub-Two-Hour Open Marathon in Vienna</image:title>
-      <image:caption>Distance runners push into the final straight along Vienna’s tree-lined Prater Hauptallee during the record-certified marathon.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-1</loc>
-    <lastmod>2026-10-06T19:30:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>UN Adopts Binding Inspection Treaty for Autonomous Systems</image:title>
-      <image:caption>The Assembly Hall at the Palais des Nations during the closing plenary vote on international algorithmic verification.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-2</loc>
-    <lastmod>2026-10-06T17:15:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>Alliance Breaks Ground on $28B Photonic Chip Foundry in Dresden</image:title>
-      <image:caption>Cleanroom metrology teams inspect 300mm silicon-photonics pilot wafers ahead of Dresden fab commissioning.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-3</loc>
-    <lastmod>2026-10-06T16:50:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>G10 Central Banks Expand FX Swap Lines for Emerging Markets</image:title>
-      <image:caption>Sovereign bond desks in Frankfurt and London rally following expanded G10 central bank FX swap lines in Basel.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-4</loc>
-    <lastmod>2026-10-06T15:30:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1561553797-81f7083bb21b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>Antarctic Commission Expands Marine Sanctuary to 2.4M Sq Km</image:title>
-      <image:caption>Polar research vessels conduct acoustic krill and penguin foraging surveys along the East Antarctic ice shelf.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-5</loc>
-    <lastmod>2026-10-06T14:10:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>WHO Trial Confirms 88% Efficacy for Pan-Tuberculosis Vaccine</image:title>
-      <image:caption>Clinical research units prepare cold-chain candidate vaccine vials across Central African trial sites.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-6</loc>
-    <lastmod>2026-10-06T13:00:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-6-nordic-naval-frigate.jpg</image:loc>
-      <image:title>Nordic-Baltic Coalition Deploys Sub-Surface Acoustic Grid</image:title>
-      <image:caption>Nordic naval stealth frigate conducting northern maritime patrol and seabed infrastructure protection maneuvers.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-7</loc>
-    <lastmod>2026-10-06T11:45:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&amp;fit=crop&amp;w=1600&amp;q=85</image:loc>
-      <image:title>FIFA Mandates Free-to-Air Access for 2027 Club Tournament</image:title>
-      <image:caption>Supporters pack international stadium grandstands as FIFA locks in universal broadcast reach for global club football.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-8</loc>
-    <lastmod>2026-10-06T10:00:00Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://the-global-meridian.incognito120120.workers.dev/assets/news/art-8-jwst-cosmic-cliffs.jpg</image:loc>
-      <image:title>JWST Confirms Nitrogen &amp; Water Vapor on Exoplanet LHS 1140 b</image:title>
-      <image:caption>James Webb Space Telescope infrared observation capturing deep-space star-forming structures and atmospheric spectroscopy frontiers.</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-1</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-2</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-4</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-2</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-5</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/author/author-3</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

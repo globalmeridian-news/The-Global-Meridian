@@ -2,6 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-178</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T08:00:00Z</news:publication_date>
+      <news:title><![CDATA[Houthi Strike Hits Riyadh Al Faisaliah Tower as Eisenkot Forms Israel Coalition]]></news:title>
+      <news:keywords><![CDATA[Riyadh Al Faisaliah, Houthi Strike, Gadi Eisenkot, Israel Coalition, Middle East]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-179</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T07:20:00Z</news:publication_date>
+      <news:title><![CDATA[Nasdaq & NYSE Launch 23-Hour Trading as Neocloud AI Spending Faces 40% Cut]]></news:title>
+      <news:keywords><![CDATA[23-Hour Trading, Wall Street, Neocloud AI, Nasdaq NYSE, Healthcare Stocks]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-180</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T06:45:00Z</news:publication_date>
+      <news:title><![CDATA[LG Energy Solution Halts Plants After Cyberattack as US Chip Curbs Widen AI Gap]]></news:title>
+      <news:keywords><![CDATA[LG Energy Solution, Industrial Cyberattack, US Chip Curbs, China AI, EV Batteries]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-181</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T05:45:00Z</news:publication_date>
+      <news:title><![CDATA[Verstappen Wins Record Sixth Abu Dhabi GP With Penultimate-Lap Pass on Piastri]]></news:title>
+      <news:keywords><![CDATA[Max Verstappen, Abu Dhabi Grand Prix, Formula 1 2026, Oscar Piastri, Kimi Antonelli]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-182</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T05:00:00Z</news:publication_date>
+      <news:title><![CDATA[Pentagon Replaces Friendly Fire With Incorrect Targeting Amid F-16 Crash Probe]]></news:title>
+      <news:keywords><![CDATA[Pentagon Policy, Incorrect Targeting, F-16 Hormuz, US Air Force, Combat ID]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-183</loc>
+    <news:news>
+      <news:publication>
+        <news:name>The Global Meridian</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T04:00:00Z</news:publication_date>
+      <news:title><![CDATA[Nigeria Plateau State Attacks Kill at Least 72 and Destroy Over 1,000 Homes]]></news:title>
+      <news:keywords><![CDATA[Nigeria Plateau State, Humanitarian Crisis, Amnesty International, West Africa, Security]]></news:keywords>
+    </news:news>
+  </url>
+  <url>
     <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-172</loc>
     <news:news>
       <news:publication>
@@ -71,78 +143,6 @@
       <news:publication_date>2026-12-06T04:15:00Z</news:publication_date>
       <news:title><![CDATA[MH370 Search Resumes in Southern Indian Ocean With Ocean Infinity Robotics]]></news:title>
       <news:keywords><![CDATA[MH370 Search, Ocean Infinity, Southern Indian Ocean, Marine Robotics, Aviation]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-166</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T22:20:00Z</news:publication_date>
-      <news:title><![CDATA[US F-16 Fighter Jet Goes Down Near Strait of Hormuz; Pilot Rescued by Drone Boat]]></news:title>
-      <news:keywords><![CDATA[F-16 Fighter Jet, Strait of Hormuz, Saronic Corsair, Iran Missile, US Air Force]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-167</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T21:20:00Z</news:publication_date>
-      <news:title><![CDATA[Nasdaq Drops 2.4%, Nvidia Delays 10-Q & Slumps 8% as OECD Warns of AI Market Crash]]></news:title>
-      <news:keywords><![CDATA[Wall Street Sell-Off, Nvidia 10-Q Delay, OECD AI Warning, Nasdaq, UBS Billionaires]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-168</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T19:45:00Z</news:publication_date>
-      <news:title><![CDATA[US Supreme Court Clears Dec 5 Military Firing-Squad Execution; Putin Skips G20]]></news:title>
-      <news:keywords><![CDATA[Supreme Court, Nidal Hasan, G20 Florida, Vladimir Putin, US-China Talks]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-169</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T18:15:00Z</news:publication_date>
-      <news:title><![CDATA[YouTube to Demonetize AI Music & Detect Deepfakes as King Charles Unveils AI Ethics Charter]]></news:title>
-      <news:keywords><![CDATA[YouTube AI Music, Vocal Deepfakes, King Charles AI, Google DeepMind, AI Ethics]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-170</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T16:45:00Z</news:publication_date>
-      <news:title><![CDATA[Five Dead at Russia’s Sarov Nuclear Center as Amazon Drought Grips 28.6% of Brazil]]></news:title>
-      <news:keywords><![CDATA[Sarov Nuclear Center, Russia Nuclear Safety, Amazon Drought, PAHO Climate, Paraguay Floods]]></news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://the-global-meridian.incognito120120.workers.dev/article/art-171</loc>
-    <news:news>
-      <news:publication>
-        <news:name>The Global Meridian</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T15:15:00Z</news:publication_date>
-      <news:title><![CDATA[2026 F1 Abu Dhabi GP Finale Opens at Yas Marina; ICC World Cup Qualifier Begins]]></news:title>
-      <news:keywords><![CDATA[Abu Dhabi GP, Formula 1 2026, ICC Cricket Qualifier, Yas Marina, Arabian Oryx]]></news:keywords>
     </news:news>
   </url>
 </urlset>

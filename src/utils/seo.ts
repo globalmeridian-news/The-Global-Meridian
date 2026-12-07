@@ -27,7 +27,7 @@ export function generateNewsArticleJsonLd(article: Article, customSiteUrl?: stri
   const siteUrl = customSiteUrl || getSiteUrl();
   const permalink = `${siteUrl}/article/${encodeURIComponent(article.id)}`;
 
-  const rawImg = article.featuredImage?.url || '/assets/news/art-172-gaza-doha-diplomacy.jpg';
+  const rawImg = article.featuredImage?.url || '/assets/news/art-178-riyadh-israel-crisis.jpg';
   const baseImg = resolveAbsoluteImageUrl(rawImg, siteUrl);
   const isUnsplash = baseImg.includes('images.unsplash.com');
 
@@ -270,7 +270,7 @@ export function generateSitemapXml(articles: Article[], customSiteUrl?: string):
   const urls = published
     .map((a) => {
       const imgUrl = resolveAbsoluteImageUrl(
-        a.featuredImage?.url || '/assets/news/art-172-gaza-doha-diplomacy.jpg',
+        a.featuredImage?.url || '/assets/news/art-178-riyadh-israel-crisis.jpg',
         siteUrl,
       );
       const imgTitle = escapeXml(clampHeadline(a.seoTitle || a.title, 110));
@@ -347,7 +347,7 @@ export function generateRssFeedXml(articles: Article[], customSiteUrl?: string):
   const items = published
     .map((a) => {
       const imgUrl = resolveAbsoluteImageUrl(
-        a.featuredImage?.url || '/assets/news/art-172-gaza-doha-diplomacy.jpg',
+        a.featuredImage?.url || '/assets/news/art-178-riyadh-israel-crisis.jpg',
         siteUrl,
       );
       return `    <item>
