@@ -117,6 +117,7 @@ const MainLayout: React.FC = () => {
     articles,
     isLoginModalOpen,
     setIsLoginModalOpen,
+    isBookmarksModalOpen,
     isAuthenticated,
     currentLanguage,
   } = useNews();
@@ -280,7 +281,7 @@ const MainLayout: React.FC = () => {
         const pageDesc = clampDesc(art.seoDescription || art.summary);
         const canonicalUrl = `${siteUrl}/article/${encodeURIComponent(art.id)}`;
         const heroImg = resolveAbsoluteImageUrl(
-          art.featuredImage?.url || '/assets/news/art-178-riyadh-israel-crisis.jpg',
+          art.featuredImage?.url || '/assets/news/art-184-fed-rate-wallstreet.jpg',
           siteUrl,
         );
         const imgAlt = art.featuredImage?.caption || art.title;
@@ -355,7 +356,7 @@ const MainLayout: React.FC = () => {
       ];
     }
 
-    const defaultImg = `${siteUrl}/assets/news/art-178-riyadh-israel-crisis.jpg`;
+    const defaultImg = `${siteUrl}/assets/news/art-184-fed-rate-wallstreet.jpg`;
     const defaultImgAlt = 'The Global Meridian international breaking news coverage across the United States, Europe, and global bureaus';
 
     document.title = defaultTitle;
@@ -550,9 +551,11 @@ const MainLayout: React.FC = () => {
       )}
 
       {/* Reader Saved Articles / Bookmarks Modal */}
-      <Suspense fallback={null}>
-        <BookmarksModal />
-      </Suspense>
+      {isBookmarksModalOpen && (
+        <Suspense fallback={null}>
+          <BookmarksModal />
+        </Suspense>
+      )}
 
       {/* Floating Reader / Admin Mode Switcher */}
       <AdminFloatingBar />

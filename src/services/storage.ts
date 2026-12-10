@@ -1,5 +1,5 @@
 import { Article, Comment, HomepageConfig, MediaItem, UserNewsSubmission, AuditLog, Advertisement, TeamUser, WeeklyReport } from '../types/news';
-import { INITIAL_ARTICLES } from '../data/initialNews';
+import { CORE_ARTICLES } from '../data/coreNews';
 
 const ARTICLES_CUSTOM_KEY = 'meridian_articles_custom_v1';
 const ARTICLES_DELETED_KEY = 'meridian_articles_deleted_v1';
@@ -8,7 +8,7 @@ const COMMENTS_STORAGE_KEY = 'meridian_comments_v1';
 const SUBMISSIONS_STORAGE_KEY = 'meridian_submissions_v1';
 const MEDIA_CUSTOM_KEY = 'meridian_media_custom_v1';
 const MEDIA_DELETED_KEY = 'meridian_media_deleted_v1';
-const HOMEPAGE_CONFIG_KEY = 'meridian_homepage_config_v29';
+const HOMEPAGE_CONFIG_KEY = 'meridian_homepage_config_v30';
 const AUDIT_LOGS_KEY = 'meridian_audit_logs_v1';
 const ADS_STORAGE_KEY = 'meridian_ads_v1';
 const TEAM_USERS_KEY = 'meridian_team_users_v1';
@@ -28,7 +28,7 @@ interface ArticleStatDelta {
 const LEGACY_STORAGE_KEYS = [
   ...Array.from({ length: 16 }, (_, i) => `meridian_articles_v${i + 1}`),
   ...Array.from({ length: 6 }, (_, i) => `meridian_media_v${i + 1}`),
-  ...Array.from({ length: 28 }, (_, i) => `meridian_homepage_config_v${i + 1}`),
+  ...Array.from({ length: 29 }, (_, i) => `meridian_homepage_config_v${i + 1}`),
 ];
 
 function pruneLegacyStorageKeys(clearTransCache = false): void {
@@ -77,9 +77,9 @@ function safeRemoveItem(key: string): void {
   }
 }
 
-function getDefaultMediaItems(): MediaItem[] {
+function getDefaultMediaItems(baseArticles: Article[] = CORE_ARTICLES): MediaItem[] {
   const media: MediaItem[] = [];
-  INITIAL_ARTICLES.forEach((art) => {
+  baseArticles.forEach((art) => {
     if (art.featuredImage) {
       media.push({ ...art.featuredImage, articleId: art.id });
     }
@@ -202,8 +202,8 @@ export const DEFAULT_ADMIN_CREDENTIALS: AdminCredentials = {
 };
 
 export const DEFAULT_HOMEPAGE_CONFIG: HomepageConfig = {
-  heroArticleId: 'art-178',
-  breakingArticleIds: ['art-178', 'art-179', 'art-180', 'art-172', 'art-173', 'art-174', 'art-175'],
+  heroArticleId: 'art-184',
+  breakingArticleIds: ['art-184', 'art-185', 'art-186', 'art-187', 'art-188', 'art-189', 'art-178'],
   sections: [
     { id: 'sec-world', name: 'World News', category: 'World', visible: true, order: 1, limit: 4 },
     { id: 'sec-politics', name: 'Global Politics', category: 'Politics', visible: true, order: 2, limit: 3 },
@@ -222,7 +222,7 @@ export const DEFAULT_HOMEPAGE_CONFIG: HomepageConfig = {
 const INITIAL_COMMENTS: Comment[] = [
   {
     id: 'comm-25-1',
-    articleId: 'art-25',
+    articleId: 'art-149',
     userName: 'Dr. Ananya Sen',
     userEmail: 'a.sen@climate-policy.org',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80',
@@ -289,9 +289,9 @@ const INITIAL_AUDIT_LOGS: AuditLog[] = [
 ];
 
 export const StorageService = {
-  getArticles(): Article[] {
+  getArticles(baseArticles: Article[] = CORE_ARTICLES): Article[] {
     try {
-      const defaultIds = new Set(INITIAL_ARTICLES.map((a) => a.id));
+      const defaultIds = new Set(baseArticles.map((a) => a.id));
 
       // One-time migration from any bloated legacy meridian_articles_v* key
       if (!localStorage.getItem(ARTICLES_CUSTOM_KEY)) {
@@ -330,14 +330,14 @@ export const StorageService = {
       const newCustomArticles: Article[] = [];
 
       for (const item of customOrEdited) {
-        if (defaultIds.has(item.id)) {
+        if (defaultIds.has(item.id) || item.id.startsWith('art-')) {
           overrideMap.set(item.id, item);
         } else {
           newCustomArticles.push(item);
         }
       }
 
-      const mergedDefaults = INITIAL_ARTICLES.filter((a) => !deletedSet.has(a.id)).map((base) => {
+      const mergedDefaults = baseArticles.filter((a) => !deletedSet.has(a.id)).map((base) => {
         const edited = overrideMap.get(base.id);
         const article = edited ? edited : base;
         const delta = statsMap[base.id];
@@ -357,17 +357,64 @@ export const StorageService = {
       return [...newCustomArticles, ...mergedDefaults];
     } catch (e) {
       console.error('Error loading articles from storage:', e);
-      return INITIAL_ARTICLES;
+      return baseArticles;
     }
   },
 
-  saveArticles(articles: Article[]): void {
+  mergeArchiveArticles(existingArticles: Article[], archiveArticles: Article[]): Article[] {
     try {
-      const defaultMap = new Map(INITIAL_ARTICLES.map((a) => [a.id, a]));
+      const existingIds = new Set(existingArticles.map((a) => a.id));
+      const deletedRaw = localStorage.getItem(ARTICLES_DELETED_KEY);
+      const deletedSet = new Set<string>(deletedRaw ? JSON.parse(deletedRaw) : []);
+      const customRaw = localStorage.getItem(ARTICLES_CUSTOM_KEY);
+      const customOrEdited: Article[] = customRaw ? JSON.parse(customRaw) : [];
+      const overrideMap = new Map(customOrEdited.map((item) => [item.id, item]));
+      const statsRaw = localStorage.getItem(ARTICLES_STATS_KEY);
+      const statsMap: Record<string, ArticleStatDelta> = statsRaw ? JSON.parse(statsRaw) : {};
+
+      const hydratedArchive = archiveArticles
+        .filter((a) => !existingIds.has(a.id) && !deletedSet.has(a.id))
+        .map((base) => {
+          const article = overrideMap.get(base.id) || base;
+          const delta = statsMap[base.id];
+          if (!delta) return article;
+          return {
+            ...article,
+            views: delta.views ?? article.views,
+            reactions: delta.reactions ?? article.reactions,
+            userReactions: delta.userReactions ?? article.userReactions,
+            commentsCount: delta.commentsCount ?? article.commentsCount,
+            isBreaking: delta.isBreaking ?? article.isBreaking,
+            isFeatured: delta.isFeatured ?? article.isFeatured,
+            status: delta.status ?? article.status,
+          };
+        });
+
+      return [...existingArticles, ...hydratedArchive];
+    } catch {
+      const existingIds = new Set(existingArticles.map((a) => a.id));
+      return [...existingArticles, ...archiveArticles.filter((a) => !existingIds.has(a.id))];
+    }
+  },
+
+  saveArticles(articles: Article[], baseArticles: Article[] = CORE_ARTICLES): void {
+    try {
+      const defaultMap = new Map(baseArticles.map((a) => [a.id, a]));
       const currentIds = new Set(articles.map((a) => a.id));
 
-      const deletedIds = INITIAL_ARTICLES.filter((a) => !currentIds.has(a.id)).map((a) => a.id);
-      const customOrEdited: Article[] = [];
+      const deletedRaw = localStorage.getItem(ARTICLES_DELETED_KEY);
+      const existingDeleted: string[] = deletedRaw ? JSON.parse(deletedRaw) : [];
+      const preservedDeleted = existingDeleted.filter((id) => !defaultMap.has(id));
+      const deletedInBase = baseArticles.filter((a) => !currentIds.has(a.id)).map((a) => a.id);
+      const deletedIds = Array.from(new Set([...preservedDeleted, ...deletedInBase]));
+
+      const customRaw = localStorage.getItem(ARTICLES_CUSTOM_KEY);
+      const existingCustom: Article[] = customRaw ? JSON.parse(customRaw) : [];
+      const preservedCustom = existingCustom.filter(
+        (item) => item.id.startsWith('art-') && !defaultMap.has(item.id) && !currentIds.has(item.id),
+      );
+
+      const customOrEdited: Article[] = [...preservedCustom];
       const statsMap: Record<string, ArticleStatDelta> = {};
 
       for (const art of articles) {
@@ -509,9 +556,9 @@ export const StorageService = {
     }
   },
 
-  getMediaLibrary(): MediaItem[] {
+  getMediaLibrary(baseArticles: Article[] = CORE_ARTICLES): MediaItem[] {
     try {
-      const defaults = getDefaultMediaItems();
+      const defaults = getDefaultMediaItems(baseArticles);
       const customRaw = localStorage.getItem(MEDIA_CUSTOM_KEY);
       const customOrEdited: MediaItem[] = customRaw ? JSON.parse(customRaw) : [];
 
@@ -537,13 +584,13 @@ export const StorageService = {
       return [...newCustom, ...mergedDefaults];
     } catch (e) {
       console.error('Error loading media:', e);
-      return getDefaultMediaItems();
+      return getDefaultMediaItems(baseArticles);
     }
   },
 
-  saveMediaLibrary(media: MediaItem[]): void {
+  saveMediaLibrary(media: MediaItem[], baseArticles: Article[] = CORE_ARTICLES): void {
     try {
-      const defaults = getDefaultMediaItems();
+      const defaults = getDefaultMediaItems(baseArticles);
       const defaultMap = new Map(defaults.map((m) => [m.id, m]));
       const currentIds = new Set(media.map((m) => m.id));
 

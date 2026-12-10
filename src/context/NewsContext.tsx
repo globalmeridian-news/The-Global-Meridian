@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import {
   Article,
   CategoryType,
@@ -15,7 +15,8 @@ import {
   TeamUser,
 } from '../types/news';
 import { StorageService, AdminCredentials } from '../services/storage';
-import { AUTHORS } from '../data/initialNews';
+import { AUTHORS } from '../data/authors';
+import { CORE_ARTICLES } from '../data/coreNews';
 import {
   autoTranslateToBengali,
   autoTranslateToEnglish,
@@ -149,7 +150,7 @@ export const NewsProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [submissions, setSubmissions] = useState<UserNewsSubmission[]>(() => StorageService.getSubmissions());
   const [comments, setComments] = useState<Comment[]>(() => StorageService.getComments());
-  const [mediaLibrary, setMediaLibrary] = useState<MediaItem[]>(() => StorageService.getMediaLibrary());
+  const [mediaLibrary, setMediaLibrary] = useState<MediaItem[]>([]);
   const [homepageConfig, setHomepageConfig] = useState<HomepageConfig>(() => StorageService.getHomepageConfig());
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>(() => StorageService.getAuditLogs());
   const [authors] = useState<Author[]>(AUTHORS);
@@ -158,6 +159,33 @@ export const NewsProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [adminCredentials, setAdminCredentials] = useState<AdminCredentials>(() => StorageService.getAdminCredentials());
   const [twoFactorEnabled, setTwoFactorEnabled] = useState<boolean>(true);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
+
+  const baseArticlesRef = useRef<Article[]>(CORE_ARTICLES);
+  const archivePromiseRef = useRef<Promise<void> | null>(null);
+  const skipNextArticleSaveRef = useRef<boolean>(true);
+  const skipNextCommentsSaveRef = useRef<boolean>(true);
+  const skipNextSubmissionsSaveRef = useRef<boolean>(true);
+  const skipNextMediaSaveRef = useRef<boolean>(true);
+  const skipNextConfigSaveRef = useRef<boolean>(true);
+  const skipNextAdsSaveRef = useRef<boolean>(true);
+  const skipNextTeamSaveRef = useRef<boolean>(true);
+  const skipNextAdminSaveRef = useRef<boolean>(true);
+
+  const ensureArchiveLoaded = useCallback(() => {
+    if (archivePromiseRef.current) return archivePromiseRef.current;
+    archivePromiseRef.current = import('../data/archiveNews')
+      .then((mod) => {
+        const archive = mod.ARCHIVE_ARTICLES;
+        baseArticlesRef.current = [...CORE_ARTICLES, ...archive];
+        skipNextArticleSaveRef.current = true;
+        setArticles((prev) => StorageService.mergeArchiveArticles(prev, archive));
+      })
+      .catch((err) => {
+        console.warn('Background archive load error:', err);
+        archivePromiseRef.current = null;
+      });
+    return archivePromiseRef.current;
+  }, []);
 
   // Clean Reader Settings
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg' | 'xl'>('base');
@@ -213,20 +241,60 @@ export const NewsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
-  // Live timer tick every 15 seconds to auto-update relative timestamps
+  // Live timer tick every 60 seconds to auto-update relative timestamps without main-thread churn
   const [liveTick, setLiveTick] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => {
       setLiveTick((t) => t + 1);
-    }, 15000);
+    }, 60000);
     return () => clearInterval(timer);
   }, []);
 
-  // Pre-fetch translations for all articles when user switches language
+  // Load deferred archive articles after initial paint (or immediately if visiting archive routes/search/CMS)
+  useEffect(() => {
+    const needsImmediately =
+      activeView === 'search' ||
+      activeView === 'cms' ||
+      activeView === 'author' ||
+      selectedCategory !== 'All' ||
+      (activeView === 'article' && !!selectedArticleId && !articles.some((a) => a.id === selectedArticleId));
+
+    if (needsImmediately) {
+      ensureArchiveLoaded();
+      return;
+    }
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const id = (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
+        () => ensureArchiveLoaded(),
+        { timeout: 600 },
+      );
+      return () => {
+        if ('cancelIdleCallback' in window) {
+          (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(id);
+        }
+      };
+    }
+
+    const t = setTimeout(() => ensureArchiveLoaded(), 120);
+    return () => clearTimeout(t);
+  }, [activeView, selectedCategory, selectedArticleId, articles, ensureArchiveLoaded]);
+
+  // Populate mediaLibrary only when admin/CMS is active
+  useEffect(() => {
+    if (isAuthenticated || activeView === 'cms') {
+      ensureArchiveLoaded().then(() => {
+        skipNextMediaSaveRef.current = true;
+        setMediaLibrary(StorageService.getMediaLibrary(baseArticlesRef.current));
+      });
+    }
+  }, [isAuthenticated, activeView, ensureArchiveLoaded]);
+
+  // Pre-fetch translations for visible articles when user switches language
   useEffect(() => {
     if (currentLanguage === 'en' || currentLanguage === 'bn') return;
 
-    const titles = articles.map((a) => a.title).filter(Boolean);
+    const titles = articles.slice(0, 24).map((a) => a.title).filter(Boolean);
     const summaries = articles.slice(0, 6).map((a) => a.summary).filter(Boolean);
 
     Promise.all([
@@ -241,43 +309,78 @@ export const NewsProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
   }, [currentLanguage, articles]);
 
-  // Sync articles
+  // Sync articles (debounced & skipped on mount/archive-merge so initial paint stays instant)
   useEffect(() => {
-    StorageService.saveArticles(articles);
+    if (skipNextArticleSaveRef.current) {
+      skipNextArticleSaveRef.current = false;
+      return;
+    }
+    const timer = setTimeout(() => {
+      StorageService.saveArticles(articles, baseArticlesRef.current);
+    }, 250);
+    return () => clearTimeout(timer);
   }, [articles]);
 
   // Sync comments
   useEffect(() => {
+    if (skipNextCommentsSaveRef.current) {
+      skipNextCommentsSaveRef.current = false;
+      return;
+    }
     StorageService.saveComments(comments);
   }, [comments]);
 
   // Sync submissions
   useEffect(() => {
+    if (skipNextSubmissionsSaveRef.current) {
+      skipNextSubmissionsSaveRef.current = false;
+      return;
+    }
     StorageService.saveSubmissions(submissions);
   }, [submissions]);
 
   // Sync media
   useEffect(() => {
-    StorageService.saveMediaLibrary(mediaLibrary);
+    if (skipNextMediaSaveRef.current) {
+      skipNextMediaSaveRef.current = false;
+      return;
+    }
+    StorageService.saveMediaLibrary(mediaLibrary, baseArticlesRef.current);
   }, [mediaLibrary]);
 
   // Sync homepage config
   useEffect(() => {
+    if (skipNextConfigSaveRef.current) {
+      skipNextConfigSaveRef.current = false;
+      return;
+    }
     StorageService.saveHomepageConfig(homepageConfig);
   }, [homepageConfig]);
 
   // Sync ads
   useEffect(() => {
+    if (skipNextAdsSaveRef.current) {
+      skipNextAdsSaveRef.current = false;
+      return;
+    }
     StorageService.saveAds(ads);
   }, [ads]);
 
   // Sync team users
   useEffect(() => {
+    if (skipNextTeamSaveRef.current) {
+      skipNextTeamSaveRef.current = false;
+      return;
+    }
     StorageService.saveTeamUsers(teamUsers);
   }, [teamUsers]);
 
   // Sync admin credentials
   useEffect(() => {
+    if (skipNextAdminSaveRef.current) {
+      skipNextAdminSaveRef.current = false;
+      return;
+    }
     StorageService.saveAdminCredentials(adminCredentials);
   }, [adminCredentials]);
 

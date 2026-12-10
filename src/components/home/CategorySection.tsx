@@ -34,7 +34,7 @@ export const CategorySection: React.FC<Props> = ({ category, limit = 4 }) => {
   const leadSummary = getLocalizedSummary(leadStory, currentLanguage);
 
   return (
-    <section className="py-8 border-b border-slate-200">
+    <section className="py-8 border-b border-slate-200 cv-auto">
       {/* Header */}
       <div className="flex items-center justify-between pb-2 mb-6 border-b-2 border-slate-900">
         <h2 className="font-serif-headline text-xl font-bold uppercase tracking-tight text-slate-950">

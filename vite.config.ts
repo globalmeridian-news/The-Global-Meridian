@@ -45,7 +45,7 @@ function buildArticleCanonicalUrl(art: Article): string {
 }
 
 function resolveSiteImageUrl(url?: string): string {
-  const fallback = `${SITE_URL}/assets/news/art-178-riyadh-israel-crisis.jpg`;
+  const fallback = `${SITE_URL}/assets/news/art-184-fed-rate-wallstreet.jpg`;
   const raw = url || fallback;
   if (/^https?:\/\//i.test(raw)) return raw;
   return `${SITE_URL}${raw.startsWith('/') ? raw : `/${raw}`}`;
@@ -249,13 +249,14 @@ function seoPrerenderPlugin(): Plugin {
     transformIndexHtml(html) {
       const published = INITIAL_ARTICLES.filter((a) => a.status === 'published');
 
+      const schemaArticles = published.slice(0, 20);
       const itemListJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: 'Latest International News & Analysis – The Global Meridian',
         itemListOrder: 'https://schema.org/ItemListOrderDescending',
-        numberOfItems: published.length,
-        itemListElement: published.map((art, index) => ({
+        numberOfItems: schemaArticles.length,
+        itemListElement: schemaArticles.map((art, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           url: buildArticleCanonicalUrl(art),
@@ -285,9 +286,9 @@ function seoPrerenderPlugin(): Plugin {
       const schemaTag = `<script type="application/ld+json" id="google-home-itemlist-schema">\n${escapeJsonScript(itemListJsonLd)}\n    </script>`;
 
       const topDispatches = published.slice(0, 12);
-      const archiveDispatches = published.slice(12);
+      const archiveDispatches = published.slice(12, 36);
       const leadArticle = topDispatches[0];
-      const leadImgUrl = leadArticle?.featuredImage?.url || '/assets/news/art-178-riyadh-israel-crisis.jpg';
+      const leadImgUrl = leadArticle?.featuredImage?.url || '/assets/news/art-184-fed-rate-wallstreet.jpg';
 
       const articleMarkup = topDispatches
         .map((art, idx) => {
@@ -687,7 +688,7 @@ ${catItemsHtml}
           description: optimizeMetaDescription(pol.desc),
           canonicalUrl,
           ogType: 'website',
-          imageUrl: `${SITE_URL}/assets/news/art-178-riyadh-israel-crisis.jpg`,
+          imageUrl: `${SITE_URL}/assets/news/art-184-fed-rate-wallstreet.jpg`,
           extraSchemasJsonLd: `<script type="application/ld+json" id="breadcrumbs-schema">${escapeJsonScript(polBreadcrumbJsonLd)}</script>`,
           bodyShell,
         });
@@ -781,6 +782,20 @@ export default defineConfig(() => {
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
+              return 'vendor-react';
+            }
+            if (id.includes('node_modules/lucide-react')) {
+              return 'vendor-icons';
+            }
+          },
+        },
       },
     },
     server: {
